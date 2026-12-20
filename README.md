@@ -1,5 +1,7 @@
 # Portfólio de brunosrz
 
+**Site:** [www.brunosrz.com](https://www.brunosrz.com)
+
 Site pessoal de Bruno Soares, engenheiro de software autodidata com atuação em IA aplicada e produtos full stack. O portfólio reúne projetos, experiência prática e formas de contato; apresenta a trajetória de uma pessoa desenvolvedora, não de uma empresa.
 
 ## Projetos
@@ -86,7 +88,7 @@ A CI executa os hooks, lint, tipagem, testes e build em Linux e Windows. Ela nã
 
 ## Contribuição
 
-Cada etapa da [issue guarda-chuva #1](https://github.com/brunosrz/brunosrz/issues/1) tem sua própria issue e seu pull request. Use branches `feat/`, `fix/` ou `chore/`, mensagens Conventional Commits e inclua evidências dos checks executados. Os pull requests passam por revisão do CodeRabbit AI.
+Cada etapa da [issue guarda-chuva #1](https://github.com/brunosrz/brunosrz.com/issues/1) tem sua própria issue e seu pull request. Use branches `feat/`, `fix/` ou `chore/`, mensagens Conventional Commits e inclua evidências dos checks executados. Os pull requests passam por revisão do CodeRabbit AI.
 
 ## Segurança
 
