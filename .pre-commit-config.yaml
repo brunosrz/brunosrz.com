@@ -32,7 +32,7 @@ repos:
         name: Translation key ordering
         entry: python utils/sort_translation_keys.py --check
         language: system
-        files: ^messages/.*\.json$
+        files: ^apps/[^/]+/messages/.*\.json$
       - id: oxlint
         name: JavaScript and TypeScript lint (oxlint)
         entry: bun run oxlint

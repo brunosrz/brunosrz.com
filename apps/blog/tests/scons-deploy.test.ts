@@ -11,7 +11,7 @@ import { delimiter, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { afterAll, describe, expect, it } from "vitest";
 
-const rootSConstruct = resolve("SConstruct");
+const rootSConstruct = resolve("../../SConstruct");
 const temporaryDirectories: string[] = [];
 
 const fakeVercelCli = `

@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
-const sconstruct = await readFile("SConstruct", "utf8");
-const preCommitConfig = await readFile(".pre-commit-config.yaml", "utf8");
-const ciWorkflow = await readFile(".github/workflows/ci.yml", "utf8");
+const sconstruct = await readFile("../../SConstruct", "utf8");
+const preCommitConfig = await readFile("../../.pre-commit-config.yaml", "utf8");
+const ciWorkflow = await readFile("../../.github/workflows/ci.yml", "utf8");
 const readme = await readFile("README.md", "utf8");
 const viteConfig = await readFile("vite.config.ts", "utf8");
 
@@ -21,7 +21,7 @@ const manifest: PackageManifest = JSON.parse(
 
 describe("scaffold tooling", () => {
   it("uses Bun and exposes the expected quality scripts", () => {
-    expect(manifest.name).toBe("brunosrz-portfolio");
+    expect(manifest.name).toMatch(/^@brunosrz\/(web|blog)$/);
     expect(manifest.private).toBe(true);
     expect(manifest.packageManager).toMatch(/^bun@/);
     expect(manifest.scripts.lint).toEqual(expect.any(String));
@@ -30,14 +30,18 @@ describe("scaffold tooling", () => {
   });
 
   it("routes quality and update tasks through Bun in SCons", () => {
-    for (const task of ["lint", "typecheck", "tests", "build", "update"]) {
-      expect(sconstruct).toContain(`Alias("${task}"`);
+    for (const task of ["lint", "typecheck", "tests", "build"]) {
+      expect(sconstruct).toContain(`"${task}"`);
+      expect(sconstruct).toContain('f"{task}-{app}"');
     }
+    expect(sconstruct).toContain('Alias("update"');
+    expect(sconstruct).toContain('Alias("deploy"');
+    expect(sconstruct).toContain('f"deploy-{app}"');
     expect(sconstruct).toContain(
       'return await _run_command(["bun", *arguments])',
     );
     expect(sconstruct).toContain(
-      "return await _run_command([VERCEL, *arguments])",
+      "return await _run_command([VERCEL, *arguments], cwd=cwd)",
     );
     expect(sconstruct).toContain('update_arguments.append("--latest")');
   });
@@ -46,7 +50,7 @@ describe("scaffold tooling", () => {
     expect(viteConfig).toContain('import { nitro } from "nitro/vite"');
     expect(viteConfig).toContain("nitro(),");
     expect(manifest.devDependencies.nitro).toBe("3.0.261029-rc");
-    expect(manifest.scripts.deploy).toBe("scons deploy");
+    expect(manifest.scripts.deploy).toBe("scons -C ../.. deploy-web");
     expect(sconstruct).toContain('("vercel.cmd", "vercel.exe", "vercel")');
     expect(sconstruct).toContain('deploy_arguments = ["deploy", "--yes"]');
     expect(sconstruct).toContain('[VERCEL, "whoami"]');
@@ -57,11 +61,11 @@ describe("scaffold tooling", () => {
     expect(sconstruct).toContain("action=_deploy_task(deploy_arguments)");
     expect(sconstruct).toContain('deploy_arguments.append("--prod")');
     expect(readme).toContain("vercel whoami");
-    expect(readme).toContain("projeto `brunosrz`");
+    expect(readme).toContain("projeto\n`brunosrz`");
     expect(readme).not.toContain("bunx vercel@65.9.0");
-    expect(readme).toContain("bun run deploy` também passa pelo SCons");
-    expect(readme).toContain("scons deploy --prod");
-    expect(readme).toContain("scons deploy prod");
+    expect(readme).toContain("bun run deploy` neste app também passa pelo");
+    expect(readme).toContain("scons deploy-web --prod");
+    expect(readme).toContain("scons deploy-web prod");
   });
 
   it("runs formatting and translation ordering hooks with the project config", () => {
