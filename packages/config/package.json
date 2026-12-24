@@ -1,9 +1,0 @@
-{
-  "exports": {
-    "./tsconfig.base.json": "./tsconfig.base.json"
-  },
-  "name": "@brunosrz/config",
-  "private": true,
-  "type": "module",
-  "version": "0.0.0"
-}

@@ -1,6 +1,6 @@
 # Instruções para agentes
 
-Este repositório é o monorepo dos sites de **brunosrz** (Bun workspaces): `apps/web` é o portfólio pessoal, `apps/blog` é o blog e a documentação em construção, e `packages/` guarda código e configurações compartilhados entre os apps. Há um único `SConstruct` na raiz orquestrando os dois apps (alvos sem sufixo rodam em todos; `lint-web`, `build-blog`, `deploy-web` e `deploy-blog` rodam em um app só) — não crie `SConstruct` dentro dos apps. Siga estas instruções antes de alterar código ou documentação.
+Este repositório é o monorepo dos sites de **brunosrz** (Bun workspaces): `apps/web` é o portfólio pessoal, `apps/blog` é o blog e a documentação em construção, e `packages/` fica reservado para compartilhamento futuro de UI/tema (cada app mantém suas próprias configurações; não crie pacote de config compartilhada). Há um único `SConstruct` na raiz orquestrando os dois apps (alvos sem sufixo rodam em todos; `lint-web`, `build-blog`, `deploy-web` e `deploy-blog` rodam em um app só) — não crie `SConstruct` dentro dos apps. Siga estas instruções antes de alterar código ou documentação.
 
 ## Escopo do projeto
 
