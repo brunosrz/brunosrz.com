@@ -11,6 +11,9 @@ Monorepo dos sites de Bruno Soares (brunosrz), com Bun workspaces.
   `apps/web` e será diferenciado nos próximos passos.
 - `packages/config` — configurações compartilhadas entre os apps
   (`@brunosrz/config`).
+- `utils/` — utilitários únicos do monorepo (ordenação das chaves de
+  tradução, aquecimento do WASM do Paraglide); utilitário de um app só
+  recebe o app como parâmetro (`--app web`, `warm-paraglide-wasm.mjs blog`).
 
 ## Requisitos
 
@@ -42,10 +45,15 @@ bun run test
 bun run build
 ```
 
-Cada app também mantém seus comandos SCons próprios (`scons lint`,
-`scons typecheck`, `scons tests`, `scons build`, `scons deploy`) executados
-dentro da pasta do app. Instale os hooks locais e execute as verificações
-antes de abrir um pull request:
+Há um único `SConstruct` na raiz do monorepo orquestrando os dois apps.
+Sem sufixo, o alvo roda em todos (`scons lint`, `scons typecheck`,
+`scons tests`, `scons build`, `scons update`); com sufixo, roda em um app
+só (`scons lint-web`, `scons build-blog`, ...). O deploy também sai da
+raiz, um alvo por app e projeto Vercel: `scons deploy-web` (projeto
+`brunosrz`, vínculo `.vercel/` na raiz, Root Directory `apps/web`) e
+`scons deploy-blog` (projeto `blog-brunosrz-com`, vínculo em `apps/blog/`,
+Root Directory `apps/blog`); `--prod` publica em produção. Instale os
+hooks locais e execute as verificações antes de abrir um pull request:
 
 ```sh
 pre-commit install

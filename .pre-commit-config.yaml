@@ -30,7 +30,7 @@ repos:
         types: [python]
       - id: translation-key-order
         name: Translation key ordering
-        entry: python apps/web/utils/sort_translation_keys.py --check
+        entry: python utils/sort_translation_keys.py --check
         language: system
         files: ^apps/[^/]+/messages/.*\.json$
       - id: oxlint

@@ -8,7 +8,20 @@ from pathlib import Path
 from typing import Final
 
 METADATA_KEYS: Final = ("$schema", "$comment")
-DEFAULT_FILES: Final = tuple(sorted(Path("messages").glob("*.json")))
+ROOT: Final = Path(__file__).resolve().parent.parent
+APPS: Final = ("web", "blog")
+
+
+def default_files(app: str | None) -> tuple[Path, ...]:
+    """Translation files for one app, or every app when none is given."""
+    apps = (app,) if app else APPS
+    return tuple(
+        sorted(
+            path
+            for name in apps
+            for path in (ROOT / "apps" / name / "messages").glob("*.json")
+        )
+    )
 
 
 def sorted_messages(data: dict[str, object]) -> dict[str, object]:
@@ -37,10 +50,11 @@ def check_file(path: Path, *, write: bool) -> bool:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("paths", nargs="*", type=Path)
+    parser.add_argument("--app", choices=APPS, help="limit to one app")
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    paths = tuple(args.paths) or DEFAULT_FILES
+    paths = tuple(args.paths) or default_files(args.app)
     results = [check_file(path, write=args.write) for path in paths]
     return 0 if all(results) else 1
 

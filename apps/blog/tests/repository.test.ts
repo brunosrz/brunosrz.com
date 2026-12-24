@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
-const sconstruct = await readFile("SConstruct", "utf8");
+const sconstruct = await readFile("../../SConstruct", "utf8");
 const preCommitConfig = await readFile("../../.pre-commit-config.yaml", "utf8");
 const ciWorkflow = await readFile("../../.github/workflows/ci.yml", "utf8");
 const readme = await readFile("README.md", "utf8");
@@ -30,14 +30,18 @@ describe("scaffold tooling", () => {
   });
 
   it("routes quality and update tasks through Bun in SCons", () => {
-    for (const task of ["lint", "typecheck", "tests", "build", "update"]) {
-      expect(sconstruct).toContain(`Alias("${task}"`);
+    for (const task of ["lint", "typecheck", "tests", "build"]) {
+      expect(sconstruct).toContain(`"${task}"`);
+      expect(sconstruct).toContain('f"{task}-{app}"');
     }
+    expect(sconstruct).toContain('Alias("update"');
+    expect(sconstruct).toContain('Alias("deploy"');
+    expect(sconstruct).toContain('f"deploy-{app}"');
     expect(sconstruct).toContain(
       'return await _run_command(["bun", *arguments])',
     );
     expect(sconstruct).toContain(
-      "return await _run_command([VERCEL, *arguments])",
+      "return await _run_command([VERCEL, *arguments], cwd=cwd)",
     );
     expect(sconstruct).toContain('update_arguments.append("--latest")');
   });
@@ -46,7 +50,7 @@ describe("scaffold tooling", () => {
     expect(viteConfig).toContain('import { nitro } from "nitro/vite"');
     expect(viteConfig).toContain("nitro(),");
     expect(manifest.devDependencies.nitro).toBe("3.0.261029-rc");
-    expect(manifest.scripts.deploy).toBe("scons deploy");
+    expect(manifest.scripts.deploy).toBe("scons -C ../.. deploy-blog");
     expect(sconstruct).toContain('("vercel.cmd", "vercel.exe", "vercel")');
     expect(sconstruct).toContain('deploy_arguments = ["deploy", "--yes"]');
     expect(sconstruct).toContain('[VERCEL, "whoami"]');
@@ -57,18 +61,18 @@ describe("scaffold tooling", () => {
     expect(sconstruct).toContain("action=_deploy_task(deploy_arguments)");
     expect(sconstruct).toContain('deploy_arguments.append("--prod")');
     expect(readme).toContain("vercel whoami");
-    expect(readme).toContain("projeto `brunosrz`");
+    expect(readme).toContain("projeto\n`blog-brunosrz-com`");
     expect(readme).not.toContain("bunx vercel@65.9.0");
-    expect(readme).toContain("bun run deploy` também passa pelo SCons");
-    expect(readme).toContain("scons deploy --prod");
-    expect(readme).toContain("scons deploy prod");
+    expect(readme).toContain("bun run deploy` neste app também passa pelo");
+    expect(readme).toContain("scons deploy-blog --prod");
+    expect(readme).toContain("scons deploy-blog prod");
   });
 
   it("runs formatting and translation ordering hooks with the project config", () => {
     expect(preCommitConfig).toContain("minimum_pre_commit_version: 3.2.0");
     expect(preCommitConfig).toContain("entry: bun run prettier --write");
     expect(preCommitConfig).toContain(
-      "entry: python apps/web/utils/sort_translation_keys.py --check",
+      "entry: python utils/sort_translation_keys.py --check",
     );
     expect(preCommitConfig).toContain("entry: bun run oxlint");
   });

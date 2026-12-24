@@ -42,22 +42,20 @@ jobs:
         if: matrix.app == 'web'
         run: pre-commit run --all-files
       - name: Lint
-        working-directory: apps/${{ matrix.app }}
-        run: scons lint
+        run: scons lint-${{ matrix.app }}
       - name: Typecheck
-        working-directory: apps/${{ matrix.app }}
-        run: scons typecheck
+        run: scons typecheck-${{ matrix.app }}
       - name: Test
-        working-directory: apps/${{ matrix.app }}
-        run: scons tests
+        run: scons tests-${{ matrix.app }}
       - name: Build
-        working-directory: apps/${{ matrix.app }}
-        run: scons build
+        run: scons build-${{ matrix.app }}
       - name: Install Playwright Chromium dependencies (Linux)
         if: matrix.os == 'ubuntu-latest'
+        working-directory: apps/${{ matrix.app }}
         run: bunx playwright install --with-deps chromium
       - name: Install Playwright Chromium (Windows)
         if: matrix.os == 'windows-latest'
+        working-directory: apps/${{ matrix.app }}
         run: bunx playwright install chromium
       - name: End-to-end tests
         working-directory: apps/${{ matrix.app }}
