@@ -1,10 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
-const sconstruct = await readFile("../../SConstruct", "utf8");
+const sconstruct = (await readFile("../../SConstruct", "utf8")).replaceAll(
+  "\r\n",
+  "\n",
+);
 const preCommitConfig = await readFile("../../.pre-commit-config.yaml", "utf8");
 const ciWorkflow = await readFile("../../.github/workflows/ci.yml", "utf8");
-const readme = await readFile("README.md", "utf8");
+const readme = (await readFile("README.md", "utf8")).replaceAll("\r\n", "\n");
 const viteConfig = await readFile("vite.config.ts", "utf8");
 
 interface PackageManifest {
