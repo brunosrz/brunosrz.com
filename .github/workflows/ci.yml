@@ -15,12 +15,13 @@ concurrency:
 
 jobs:
   quality:
-    name: Quality (${{ matrix.os }})
+    name: Quality (${{ matrix.app }}, ${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        app: [web, blog]
     steps:
       - uses: actions/checkout@v4
       # v2.2.0
@@ -38,14 +39,19 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
       - name: Run pre-commit
+        if: matrix.app == 'web'
         run: pre-commit run --all-files
       - name: Lint
+        working-directory: apps/${{ matrix.app }}
         run: scons lint
       - name: Typecheck
+        working-directory: apps/${{ matrix.app }}
         run: scons typecheck
       - name: Test
+        working-directory: apps/${{ matrix.app }}
         run: scons tests
       - name: Build
+        working-directory: apps/${{ matrix.app }}
         run: scons build
       - name: Install Playwright Chromium dependencies (Linux)
         if: matrix.os == 'ubuntu-latest'
@@ -54,6 +60,7 @@ jobs:
         if: matrix.os == 'windows-latest'
         run: bunx playwright install chromium
       - name: End-to-end tests
+        working-directory: apps/${{ matrix.app }}
         run: bun run test:e2e
       - name: Check pull request title
         if: github.event_name == 'pull_request'

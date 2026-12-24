@@ -1,6 +1,6 @@
 # Instruções para agentes
 
-Este repositório contém o portfólio pessoal de **brunosrz**. Siga estas instruções antes de alterar código ou documentação.
+Este repositório é o monorepo dos sites de **brunosrz** (Bun workspaces): `apps/web` é o portfólio pessoal, `apps/blog` é o blog e a documentação em construção, e `packages/` guarda código e configurações compartilhados entre os apps. Siga estas instruções antes de alterar código ou documentação.
 
 ## Escopo do projeto
 

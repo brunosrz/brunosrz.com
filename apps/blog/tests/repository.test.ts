@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 const sconstruct = await readFile("SConstruct", "utf8");
-const preCommitConfig = await readFile(".pre-commit-config.yaml", "utf8");
-const ciWorkflow = await readFile(".github/workflows/ci.yml", "utf8");
+const preCommitConfig = await readFile("../../.pre-commit-config.yaml", "utf8");
+const ciWorkflow = await readFile("../../.github/workflows/ci.yml", "utf8");
 const readme = await readFile("README.md", "utf8");
 const viteConfig = await readFile("vite.config.ts", "utf8");
 
@@ -21,7 +21,7 @@ const manifest: PackageManifest = JSON.parse(
 
 describe("scaffold tooling", () => {
   it("uses Bun and exposes the expected quality scripts", () => {
-    expect(manifest.name).toBe("brunosrz-portfolio");
+    expect(manifest.name).toMatch(/^@brunosrz\/(web|blog)$/);
     expect(manifest.private).toBe(true);
     expect(manifest.packageManager).toMatch(/^bun@/);
     expect(manifest.scripts.lint).toEqual(expect.any(String));
@@ -68,7 +68,7 @@ describe("scaffold tooling", () => {
     expect(preCommitConfig).toContain("minimum_pre_commit_version: 3.2.0");
     expect(preCommitConfig).toContain("entry: bun run prettier --write");
     expect(preCommitConfig).toContain(
-      "entry: python utils/sort_translation_keys.py --check",
+      "entry: python apps/web/utils/sort_translation_keys.py --check",
     );
     expect(preCommitConfig).toContain("entry: bun run oxlint");
   });
