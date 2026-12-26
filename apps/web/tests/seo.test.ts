@@ -29,8 +29,8 @@ function readPngDimensions(png: Buffer): { width: number; height: number } {
 
 describe("portfolio SEO assets", () => {
   it("serves localized search and social metadata from the root route", () => {
-    expect(rootRoute).toContain("m.meta_title()");
-    expect(rootRoute).toContain("m.meta_description()");
+    expect(rootRoute).toContain("m.titulo()");
+    expect(rootRoute).toContain("m.descricao()");
     expect(rootRoute).toContain('const siteUrl = "https://www.brunosrz.com"');
     expect(rootRoute).not.toContain("brunosrz.vercel.app");
     expect(rootRoute).toContain('"/pt-BR/" : "/en/"');
