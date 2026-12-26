@@ -93,6 +93,12 @@ describe("portfolio SEO assets", () => {
     expect(
       readPngDimensions(await readFile("public/social-card-pt-BR.png")),
     ).toEqual({ width: 1200, height: 630 });
+    expect(
+      (await readFile("public/social-card-en.png")).byteLength,
+    ).toBeLessThan(300_000);
+    expect(
+      (await readFile("public/social-card-pt-BR.png")).byteLength,
+    ).toBeLessThan(300_000);
     expect((await readFile("public/favicon.ico")).subarray(0, 4)).toEqual(
       Buffer.from([0, 0, 1, 0]),
     );
