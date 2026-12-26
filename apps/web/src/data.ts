@@ -52,7 +52,7 @@ export const projetos = [
     alt: "Logo do hotel",
     badges: ["hotel", "landing-page"],
     texto:
-      "Redesign do site do Casa Grande Hotel: HTML/CSS responsivo a partir do Figma, com SEO completo.",
+      "Projeto de 2022 para o Casa Grande Hotel: design no Figma, primeira versão em WordPress e agora refeito em HTML/CSS responsivo, com SEO completo.",
     href: "https://github.com/brunosrz/hotel",
     stack: "HTML + CSS",
   },
@@ -73,17 +73,32 @@ export const projetos = [
 export const frentes = [
   {
     id: "fundamentos",
-    marco: "2020 · fundação",
-    marcoEn: "2020 · foundation",
-    titulo: "Java, GameMaker e Godot",
-    tituloEn: "Java, GameMaker and Godot",
+    marco: "2020–2022 · fundação",
+    marcoEn: "2020–2022 · foundation",
+    titulo: "Java, GameMaker, WordPress e Godot",
+    tituloEn: "Java, GameMaker, WordPress and Godot",
     inicio: 0,
     texto:
-      "A jornada começou em 2020 com Java, passou pelo GameMaker e se consolidou na Godot Engine. É dessa base que vem o foco atual: a interseção entre engenharia de engines e agentes de IA — entender a máquina por baixo e construir ferramentas sobre ela.",
+      "A jornada começou em 2020 com Java. Em 2021 saiu o primeiro jogo publicado, um topdown shooter feito no GameMaker, e 2021–2022 foram de foco em WordPress: projetos, estudo e trabalho. É de 2022 o projeto do hotel: design no Figma, passado para WordPress e enviado ao hotel numa tentativa de fechar o cliente, que não chegou a ver — o mesmo projeto refeito em HTML anos depois. Em 2022 também comecei na Godot Engine, aprendendo com cursos — a base do foco atual na interseção entre engenharia de engines e agentes de IA.",
     textoEn:
-      "The journey started in 2020 with Java, went through GameMaker and consolidated in the Godot Engine. That foundation leads to the current focus: the intersection of engine engineering and AI agents — understanding the machine underneath and building tools on top of it.",
-    badges: ["java", "gamemaker", "godot"],
-    href: "https://github.com/brunosrz/jogos-godot",
+      "The journey started in 2020 with Java. In 2021 came the first published game, a topdown shooter made in GameMaker, and 2021–2022 were focused on WordPress: projects, study and work. The hotel project dates from 2022: designed in Figma, built in WordPress and sent to the hotel in an attempt to land the client, who never saw it — the same project rebuilt in HTML years later. In 2022 I also started with the Godot Engine, learning through courses — the foundation of the current focus on the intersection of engine engineering and AI agents.",
+    badges: ["java", "gamemaker", "wordpress", "godot"],
+    href: "https://cafe-gd.itch.io/topdown-shooter",
+  },
+  {
+    id: "lowcode-ao-codigo",
+    marco: "2022–2024 · transição",
+    marcoEn: "2022–2024 · transition",
+    titulo: "Do low-code ao código: FlutterFlow, WeWeb, Figma, Next.js e Hono",
+    tituloEn:
+      "From low-code to code: FlutterFlow, WeWeb, Figma, Next.js and Hono",
+    inicio: 29,
+    texto:
+      "Em 2022 passei para o FlutterFlow e em 2023 para WeWeb e Figma, construindo produtos com ferramentas low-code e design. Em 2024 dei o passo seguinte: comecei a fazer sites programando mesmo, com Next.js, Hono e o ecossistema TypeScript — a ponte entre prototipar rápido e construir software de verdade. É do fim de 2024 o design do Restaurante/Delivery no Figma, com app do usuário e app do restaurante: projeto desenhado que até hoje está só no Figma, aguardando implementação para virar realidade.",
+    textoEn:
+      "In 2022 I moved to FlutterFlow and in 2023 to WeWeb and Figma, building products with low-code and design tools. In 2024 I took the next step: building websites by actually coding, with Next.js, Hono and the TypeScript ecosystem — the bridge between prototyping fast and building real software. The Restaurante/Delivery design in Figma, with a user app and a restaurant app, dates from late 2024: a designed project that is still only in Figma today, waiting to be implemented to become real.",
+    badges: ["flutterflow", "weweb", "figma", "nextjs", "hono"],
+    href: "https://github.com/brunosrz",
   },
   {
     id: "sistemas",
@@ -93,9 +108,9 @@ export const frentes = [
     tituloEn: "Offline-first systems",
     inicio: 72,
     texto:
-      "Delivery e o ERP/ponto de venda offline-first: sistemas pensados para continuar úteis quando a rede cai e a energia oscila. A regra que nasceu aqui — útil, observável e sob controle humano — hoje vale pra todas as outras frentes.",
+      "O ERP/ponto de venda offline-first e o delivery desenhado no Figma no fim de 2024, ainda aguardando implementação: sistemas pensados para continuar úteis quando a rede cai e a energia oscila. A regra que nasceu aqui — útil, observável e sob controle humano — hoje vale pra todas as outras frentes.",
     textoEn:
-      "Delivery and the offline-first ERP/point of sale: systems designed to stay useful when the network drops and the power flickers. The rule born here — useful, observable and under human control — now applies to every other front.",
+      "The offline-first ERP/point of sale and the delivery designed in Figma in late 2024, still waiting to be implemented: systems designed to stay useful when the network drops and the power flickers. The rule born here — useful, observable and under human control — now applies to every other front.",
     badges: ["offline-first", "local-first"],
     href: "https://github.com/brunosrz/pdv-erp",
   },
@@ -135,9 +150,9 @@ export const frentes = [
     tituloEn: "Web and public products",
     inicio: 97,
     texto:
-      "O brunosrz.com, o bau-de-berries e o redesign do hotel: produtos web públicos com SEO completo e responsividade por proporção. É a frente que mostra o trabalho — inclusive esta página, que é o laboratório dela.",
+      "O brunosrz.com e o bau-de-berries, produtos web públicos com SEO completo e responsividade por proporção — e o hotel refeito em HTML, que não é projeto novo: é o mesmo projeto de 2022, nascido no Figma e no WordPress, retomado agora. É a frente que mostra o trabalho — inclusive esta página, que é o laboratório dela.",
     textoEn:
-      "brunosrz.com, bau-de-berries and the hotel redesign: public web products with complete SEO and proportion-based responsiveness. This is the front that shows the work — including this page, which is its lab.",
+      "brunosrz.com and bau-de-berries, public web products with complete SEO and proportion-based responsiveness — and the hotel rebuilt in HTML, which is not a new project: it is the same 2022 project, born in Figma and WordPress, picked back up now. This is the front that shows the work — including this page, which is its lab.",
     badges: ["social-network", "landing-page"],
     href: "https://github.com/brunosrz/bau-de-berries",
   },
