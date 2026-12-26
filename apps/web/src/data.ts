@@ -52,7 +52,7 @@ export const projetos = [
     alt: "Logo do hotel",
     badges: ["hotel", "landing-page"],
     texto:
-      "Redesign do site do Casa Grande Hotel: HTML/CSS responsivo a partir do Figma, com SEO completo.",
+      "Projeto de 2022 para o Casa Grande Hotel: design no Figma, primeira versão em WordPress e agora refeito em HTML/CSS responsivo, com SEO completo.",
     href: "https://github.com/brunosrz/hotel",
     stack: "HTML + CSS",
   },
@@ -79,9 +79,9 @@ export const frentes = [
     tituloEn: "Java, GameMaker, WordPress and Godot",
     inicio: 0,
     texto:
-      "A jornada começou em 2020 com Java. Em 2021 saiu o primeiro jogo publicado, um topdown shooter feito no GameMaker, e 2021–2022 foram de foco em WordPress: projetos, estudo e trabalho. Em 2022 comecei na Godot Engine, aprendendo com cursos — a base do foco atual na interseção entre engenharia de engines e agentes de IA.",
+      "A jornada começou em 2020 com Java. Em 2021 saiu o primeiro jogo publicado, um topdown shooter feito no GameMaker, e 2021–2022 foram de foco em WordPress: projetos, estudo e trabalho. É de 2022 o projeto do hotel: design no Figma, passado para WordPress e enviado ao hotel numa tentativa de fechar o cliente, que não chegou a ver — o mesmo projeto refeito em HTML anos depois. Em 2022 também comecei na Godot Engine, aprendendo com cursos — a base do foco atual na interseção entre engenharia de engines e agentes de IA.",
     textoEn:
-      "The journey started in 2020 with Java. In 2021 came the first published game, a topdown shooter made in GameMaker, and 2021–2022 were focused on WordPress: projects, study and work. In 2022 I started with the Godot Engine, learning through courses — the foundation of the current focus on the intersection of engine engineering and AI agents.",
+      "The journey started in 2020 with Java. In 2021 came the first published game, a topdown shooter made in GameMaker, and 2021–2022 were focused on WordPress: projects, study and work. The hotel project dates from 2022: designed in Figma, built in WordPress and sent to the hotel in an attempt to land the client, who never saw it — the same project rebuilt in HTML years later. In 2022 I also started with the Godot Engine, learning through courses — the foundation of the current focus on the intersection of engine engineering and AI agents.",
     badges: ["java", "gamemaker", "wordpress", "godot"],
     href: "https://cafe-gd.itch.io/topdown-shooter",
   },
@@ -150,9 +150,9 @@ export const frentes = [
     tituloEn: "Web and public products",
     inicio: 97,
     texto:
-      "O brunosrz.com, o bau-de-berries e o redesign do hotel: produtos web públicos com SEO completo e responsividade por proporção. É a frente que mostra o trabalho — inclusive esta página, que é o laboratório dela.",
+      "O brunosrz.com e o bau-de-berries, produtos web públicos com SEO completo e responsividade por proporção — e o hotel refeito em HTML, que não é projeto novo: é o mesmo projeto de 2022, nascido no Figma e no WordPress, retomado agora. É a frente que mostra o trabalho — inclusive esta página, que é o laboratório dela.",
     textoEn:
-      "brunosrz.com, bau-de-berries and the hotel redesign: public web products with complete SEO and proportion-based responsiveness. This is the front that shows the work — including this page, which is its lab.",
+      "brunosrz.com and bau-de-berries, public web products with complete SEO and proportion-based responsiveness — and the hotel rebuilt in HTML, which is not a new project: it is the same 2022 project, born in Figma and WordPress, picked back up now. This is the front that shows the work — including this page, which is its lab.",
     badges: ["social-network", "landing-page"],
     href: "https://github.com/brunosrz/bau-de-berries",
   },
