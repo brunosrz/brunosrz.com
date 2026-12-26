@@ -73,17 +73,32 @@ export const projetos = [
 export const frentes = [
   {
     id: "fundamentos",
-    marco: "2020 · fundação",
-    marcoEn: "2020 · foundation",
-    titulo: "Java, GameMaker e Godot",
-    tituloEn: "Java, GameMaker and Godot",
+    marco: "2020–2022 · fundação",
+    marcoEn: "2020–2022 · foundation",
+    titulo: "Java, GameMaker, WordPress e Godot",
+    tituloEn: "Java, GameMaker, WordPress and Godot",
     inicio: 0,
     texto:
-      "A jornada começou em 2020 com Java, passou pelo GameMaker e se consolidou na Godot Engine. É dessa base que vem o foco atual: a interseção entre engenharia de engines e agentes de IA — entender a máquina por baixo e construir ferramentas sobre ela.",
+      "A jornada começou em 2020 com Java. Em 2021 saiu o primeiro jogo publicado, um topdown shooter feito no GameMaker, e 2021–2022 foram de foco em WordPress: projetos, estudo e trabalho. Em 2022 comecei na Godot Engine, aprendendo com cursos — a base do foco atual na interseção entre engenharia de engines e agentes de IA.",
     textoEn:
-      "The journey started in 2020 with Java, went through GameMaker and consolidated in the Godot Engine. That foundation leads to the current focus: the intersection of engine engineering and AI agents — understanding the machine underneath and building tools on top of it.",
-    badges: ["java", "gamemaker", "godot"],
-    href: "https://github.com/brunosrz/jogos-godot",
+      "The journey started in 2020 with Java. In 2021 came the first published game, a topdown shooter made in GameMaker, and 2021–2022 were focused on WordPress: projects, study and work. In 2022 I started with the Godot Engine, learning through courses — the foundation of the current focus on the intersection of engine engineering and AI agents.",
+    badges: ["java", "gamemaker", "wordpress", "godot"],
+    href: "https://cafe-gd.itch.io/topdown-shooter",
+  },
+  {
+    id: "lowcode-ao-codigo",
+    marco: "2022–2024 · transição",
+    marcoEn: "2022–2024 · transition",
+    titulo: "Do low-code ao código: FlutterFlow, WeWeb, Figma, Next.js e Hono",
+    tituloEn:
+      "From low-code to code: FlutterFlow, WeWeb, Figma, Next.js and Hono",
+    inicio: 29,
+    texto:
+      "Em 2022 passei para o FlutterFlow e em 2023 para WeWeb e Figma, construindo produtos com ferramentas low-code e design. Em 2024 dei o passo seguinte: comecei a fazer sites programando mesmo, com Next.js, Hono e o ecossistema TypeScript — a ponte entre prototipar rápido e construir software de verdade.",
+    textoEn:
+      "In 2022 I moved to FlutterFlow and in 2023 to WeWeb and Figma, building products with low-code and design tools. In 2024 I took the next step: building websites by actually coding, with Next.js, Hono and the TypeScript ecosystem — the bridge between prototyping fast and building real software.",
+    badges: ["flutterflow", "weweb", "figma", "nextjs", "hono"],
+    href: "https://github.com/brunosrz",
   },
   {
     id: "sistemas",
