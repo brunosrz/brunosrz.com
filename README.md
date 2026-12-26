@@ -9,8 +9,9 @@ Monorepo dos sites de Bruno Soares (brunosrz), com Bun workspaces.
   [`apps/web/README.md`](apps/web/README.md).
 - `apps/blog` — blog e documentação, em construção. Começou como cópia de
   `apps/web` e será diferenciado nos próximos passos.
-- `packages/config` — configurações compartilhadas entre os apps
-  (`@brunosrz/config`).
+- `packages/` — reservado para pacotes compartilhados futuros (UI/tema);
+  cada app mantém suas próprias configurações. Veja
+  [`packages/README.md`](packages/README.md).
 - `utils/` — utilitários únicos do monorepo (ordenação das chaves de
   tradução, aquecimento do WASM do Paraglide); utilitário de um app só
   recebe o app como parâmetro (`--app web`, `warm-paraglide-wasm.mjs blog`).
