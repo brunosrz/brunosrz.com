@@ -1,0 +1,25 @@
+// Tema do xterm na paleta do site, compartilhado pela saída do
+// editor e pelo terminal interativo — igual ao lab/html.
+export const temaTerminal = {
+  background: "rgba(13, 13, 16, 0)",
+  foreground: "#d4d4d8",
+  cursor: "#70baff",
+  cursorAccent: "#0d0d10",
+  selectionBackground: "rgba(51, 153, 255, 0.28)",
+  black: "#18181b",
+  red: "#f87171",
+  green: "#77d6a2",
+  yellow: "#fbbf24",
+  blue: "#70baff",
+  magenta: "#c084fc",
+  cyan: "#67e8f9",
+  white: "#fafafa",
+  brightBlack: "#71717a",
+  brightRed: "#fca5a5",
+  brightGreen: "#86efac",
+  brightYellow: "#fcd34d",
+  brightBlue: "#93c5fd",
+  brightMagenta: "#d8b4fe",
+  brightCyan: "#a5f3fc",
+  brightWhite: "#ffffff",
+};

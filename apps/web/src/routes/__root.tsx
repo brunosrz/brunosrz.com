@@ -1,11 +1,17 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { TanStackDevtools } from "@tanstack/react-devtools";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { m } from "../paraglide/messages.js";
 import { getLocale } from "../paraglide/runtime.js";
-import * as m from "../paraglide/messages.js";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
-import appCss from "../styles.css?url";
+import { useLab } from "../store";
+import "../styles.css";
+import geralCss from "../geral.css?url";
+import playgroundCss from "../playground.css?url";
 
 const siteUrl = "https://www.brunosrz.com";
 
@@ -19,13 +25,12 @@ export const Route = createRootRoute({
       locale === "pt-BR"
         ? "brunosrz — Bruno Soares, engenheiro de software"
         : "brunosrz — Bruno Soares, software engineer";
-
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: m.meta_title() },
-        { name: "description", content: m.meta_description() },
+        { title: m.titulo() },
+        { name: "description", content: m.descricao() },
         { name: "theme-color", content: "#111113" },
         { name: "author", content: "Bruno Soares" },
         { name: "robots", content: "index, follow, max-image-preview:large" },
@@ -34,8 +39,8 @@ export const Route = createRootRoute({
         { property: "profile:first_name", content: "Bruno" },
         { property: "profile:last_name", content: "Soares" },
         { property: "profile:username", content: "brunosrz" },
-        { property: "og:title", content: m.meta_title() },
-        { property: "og:description", content: m.meta_description() },
+        { property: "og:title", content: m.titulo() },
+        { property: "og:description", content: m.descricao() },
         { property: "og:url", content: canonicalUrl },
         { property: "og:image", content: socialCard },
         { property: "og:image:width", content: "1200" },
@@ -51,13 +56,12 @@ export const Route = createRootRoute({
           content: locale === "pt-BR" ? "en_US" : "pt_BR",
         },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: m.meta_title() },
-        { name: "twitter:description", content: m.meta_description() },
+        { name: "twitter:title", content: m.titulo() },
+        { name: "twitter:description", content: m.descricao() },
         { name: "twitter:image", content: socialCard },
         { name: "twitter:image:alt", content: socialImageAlt },
       ],
       links: [
-        { rel: "stylesheet", href: appCss },
         { rel: "canonical", href: canonicalUrl },
         { rel: "alternate", hrefLang: "en", href: `${siteUrl}/en/` },
         { rel: "alternate", hrefLang: "pt-BR", href: `${siteUrl}/pt-BR/` },
@@ -82,16 +86,12 @@ export const Route = createRootRoute({
           href: "/apple-touch-icon.png",
         },
         { rel: "manifest", href: `/site-${locale}.webmanifest` },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap",
         },
+        { rel: "stylesheet", href: geralCss },
+        { rel: "stylesheet", href: playgroundCss },
       ],
       scripts: [
         {
@@ -101,8 +101,8 @@ export const Route = createRootRoute({
             "@type": "ProfilePage",
             "@id": `${canonicalUrl}#profile`,
             url: canonicalUrl,
-            name: m.meta_title(),
-            description: m.meta_description(),
+            name: m.titulo(),
+            description: m.descricao(),
             inLanguage: locale,
             mainEntity: {
               "@type": "Person",
@@ -122,30 +122,27 @@ export const Route = createRootRoute({
       ],
     };
   },
-  shellComponent: RootDocument,
+  component: Root,
 });
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function Root() {
+  const [queryClient] = useState(() => new QueryClient());
+  const set = useLab((s) => s.set);
+  useEffect(() => {
+    set({ idioma: getLocale() === "en" ? "en" : "pt" });
+  }, [set]);
   return (
-    <html lang={getLocale()}>
+    <html lang={getLocale()} data-tema="escuro">
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen bg-[#111113] font-sans text-[#fafafa] antialiased selection:bg-[#3399ff]/30">
-        <Header />
-        {children}
-        <Footer />
-        <TanStackDevtools
-          config={{ position: "bottom-right" }}
-          plugins={[
-            {
-              name: "TanStack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+      <body>
+        <QueryClientProvider client={queryClient}>
+          <Outlet />
+        </QueryClientProvider>
         <Scripts />
       </body>
     </html>
   );
 }
+export type { ReactNode };
