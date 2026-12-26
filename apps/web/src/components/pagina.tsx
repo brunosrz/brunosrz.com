@@ -311,7 +311,7 @@ export function Pagina() {
           <p className="leitura">
             {t(
               idioma,
-              "Aprendo programação desde 2020 construindo produto de verdade. Nada aqui é fase encerrada: cada frente começou num problema concreto e segue ativa em 2026, em paralelo com as outras. Clique numa frente — ela fica salva pra quando você voltar.",
+              "Comecei em 2020 com Java, passei pelo GameMaker e me consolidei na Godot; hoje meu foco é a interseção entre engenharia de engines e agentes de IA. As barras são proporcionais ao tempo, de 2020 até hoje, e as frentes seguem em paralelo. Clique numa frente — ela fica salva pra quando você voltar.",
             )}
           </p>
           <div className="trajetoria">

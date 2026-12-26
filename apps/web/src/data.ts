@@ -68,20 +68,22 @@ export const projetos = [
   },
 ];
 
+// Escala das barras: 0% = 2020, 100% = dez/2026 (hoje). Os valores de
+// `inicio` são proporcionais à data de início de cada frente nessa escala.
 export const frentes = [
   {
-    id: "vectora",
-    marco: "desde mai/2026 · ativa",
-    marcoEn: "since May 2026 · active",
-    titulo: "Vectora — produto principal",
-    tituloEn: "Vectora — main product",
-    inicio: 45,
+    id: "fundamentos",
+    marco: "2020 · fundação",
+    marcoEn: "2020 · foundation",
+    titulo: "Java, GameMaker e Godot",
+    tituloEn: "Java, GameMaker and Godot",
+    inicio: 0,
     texto:
-      "O Vectora é o produto principal: runtime de agentes e workbench de desenvolvimento em que cada passo vira evento observável e escrita só roda com aprovação humana. Começou no vectora-old (mai/2026), hoje é uma org com engine e Vectora Bot — e segue em desenvolvimento ativo.",
+      "A jornada começou em 2020 com Java, passou pelo GameMaker e se consolidou na Godot Engine. É dessa base que vem o foco atual: a interseção entre engenharia de engines e agentes de IA — entender a máquina por baixo e construir ferramentas sobre ela.",
     textoEn:
-      "Vectora is the main product: an agent runtime and development workbench where every step becomes an observable event and writes only run with human approval. It started as vectora-old (May 2026) and is now an org with an engine and Vectora Bot — still in active development.",
-    badges: ["ai-assistant", "developer-tools"],
-    href: "https://github.com/vectora-company/vectora",
+      "The journey started in 2020 with Java, went through GameMaker and consolidated in the Godot Engine. That foundation leads to the current focus: the intersection of engine engineering and AI agents — understanding the machine underneath and building tools on top of it.",
+    badges: ["java", "gamemaker", "godot"],
+    href: "https://github.com/brunosrz/jogos-godot",
   },
   {
     id: "sistemas",
@@ -89,11 +91,11 @@ export const frentes = [
     marcoEn: "since 2025 · active",
     titulo: "Sistemas offline-first",
     tituloEn: "Offline-first systems",
-    inicio: 0,
+    inicio: 72,
     texto:
-      "Delivery e o ERP/ponto de venda offline-first são a frente mais antiga em código público: sistema que continua útil quando a rede cai e a energia oscila. A regra que nasceu aqui — útil, observável e sob controle humano — hoje vale pra todas as outras frentes.",
+      "Delivery e o ERP/ponto de venda offline-first: sistemas pensados para continuar úteis quando a rede cai e a energia oscila. A regra que nasceu aqui — útil, observável e sob controle humano — hoje vale pra todas as outras frentes.",
     textoEn:
-      "Delivery and the offline-first ERP/point of sale are the oldest front in public code: systems that stay useful when the network drops and the power flickers. The rule born here — useful, observable and under human control — now applies to every other front.",
+      "Delivery and the offline-first ERP/point of sale: systems designed to stay useful when the network drops and the power flickers. The rule born here — useful, observable and under human control — now applies to every other front.",
     badges: ["offline-first", "local-first"],
     href: "https://github.com/brunosrz/pdv-erp",
   },
@@ -103,13 +105,27 @@ export const frentes = [
     marcoEn: "since 2025 · active",
     titulo: "Jogos e motor no Godot",
     tituloEn: "Games and engine in Godot",
-    inicio: 0,
+    inicio: 72,
     texto:
-      "Jogos no Godot desde os primeiros repos, e o motor por baixo deles: o AbilitySystem (mai/2026) é um framework em C++ e GDExtension com tags, fases de habilidade e predição multiplayer. O bau-de-berries, rede social do grupo de jogos, nasceu dessa mesma frente.",
+      "Jogos no Godot e o motor por baixo deles. O AbilitySystem nasceu como módulo da Zyris Engine — fork opinado da Godot, frente ativa com a atualização pausada no momento — e segue como framework em C++ e GDExtension com tags hierárquicas, fases de habilidade e predição multiplayer. O bau-de-berries, rede social do grupo de jogos, nasceu dessa mesma frente.",
     textoEn:
-      "Godot games since the earliest repos, and the engine under them: AbilitySystem (May 2026) is a C++ and GDExtension framework with tags, ability phases and multiplayer prediction. bau-de-berries, the game group's social network, came from this same front.",
+      "Godot games and the engine under them. AbilitySystem started as a module of Zyris Engine — an opinionated Godot fork, an active front whose update is currently paused — and continues as a C++ and GDExtension framework with hierarchical tags, ability phases and multiplayer prediction. bau-de-berries, the game group's social network, came from this same front.",
     badges: ["game-development", "multiplayer"],
     href: "https://github.com/brunosrz/AbilitySystem",
+  },
+  {
+    id: "vectora",
+    marco: "desde mai/2026 · ativa",
+    marcoEn: "since May 2026 · active",
+    titulo: "Vectora — produto principal",
+    tituloEn: "Vectora — main product",
+    inicio: 91,
+    texto:
+      "O Vectora é o produto principal: runtime de agentes e workbench de desenvolvimento em que cada passo vira evento observável e escrita só roda com aprovação humana. Começou no vectora-old (mai/2026) e hoje é uma org com app desktop, engine compartilhada em Rust e o Vectora Bot self-hosted — em desenvolvimento ativo.",
+    textoEn:
+      "Vectora is the main product: an agent runtime and development workbench where every step becomes an observable event and writes only run with human approval. It started as vectora-old (May 2026) and is now an org with a desktop app, a shared Rust engine and the self-hosted Vectora Bot — in active development.",
+    badges: ["ai-assistant", "developer-tools"],
+    href: "https://github.com/vectora-company/vectora",
   },
   {
     id: "web",
@@ -117,11 +133,11 @@ export const frentes = [
     marcoEn: "since Oct 2026 · active",
     titulo: "Web e produtos públicos",
     tituloEn: "Web and public products",
-    inicio: 68,
+    inicio: 97,
     texto:
-      "O brunosrz.com, o bau-de-berries e o redesign do hotel: produtos web públicos com SEO completo, responsividade por proporção e a mesma stack TanStack do Vectora. É a frente que mostra o trabalho — inclusive esta página, que é o laboratório dela.",
+      "O brunosrz.com, o bau-de-berries e o redesign do hotel: produtos web públicos com SEO completo e responsividade por proporção. É a frente que mostra o trabalho — inclusive esta página, que é o laboratório dela.",
     textoEn:
-      "brunosrz.com, bau-de-berries and the hotel redesign: public web products with complete SEO, proportion-based responsiveness and the same TanStack stack as Vectora. This is the front that shows the work — including this page, which is its lab.",
+      "brunosrz.com, bau-de-berries and the hotel redesign: public web products with complete SEO and proportion-based responsiveness. This is the front that shows the work — including this page, which is its lab.",
     badges: ["social-network", "landing-page"],
     href: "https://github.com/brunosrz/bau-de-berries",
   },
@@ -129,13 +145,13 @@ export const frentes = [
     id: "makefig",
     marco: "desde dez/2026 · ativa",
     marcoEn: "since Dec 2026 · active",
-    titulo: "makefig — uma frente entre várias",
-    tituloEn: "makefig — one front among several",
-    inicio: 92,
+    titulo: "makefig",
+    tituloEn: "makefig",
+    inicio: 99,
     texto:
-      "A frente mais nova: código ⇄ Figma sem redesenhar — builder que builda o app inteiro, plugin, extensões de navegador e VS Code, com prova em texto antes de abrir o arquivo. Importante, mas uma entre várias: nem de longe é o produto principal.",
+      "A frente mais nova: código ⇄ Figma sem redesenhar — builder que builda o app inteiro, plugin, extensões de navegador e VS Code, com prova em texto antes de abrir o arquivo.",
     textoEn:
-      "The newest front: code ⇄ Figma without redesigning — a builder that builds the whole app, a plugin, browser and VS Code extensions, with a text proof before opening the file. Important, but one among several: far from the main product.",
+      "The newest front: code ⇄ Figma without redesigning — a builder that builds the whole app, a plugin, browser and VS Code extensions, with a text proof before opening the file.",
     badges: ["figma"],
     href: "https://github.com/brunosrz/makefig",
   },
