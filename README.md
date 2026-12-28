@@ -7,8 +7,8 @@ Monorepo dos sites de Bruno Soares (brunosrz), com Bun workspaces.
 - `apps/web` — portfólio pessoal, publicado em
   [www.brunosrz.com](https://www.brunosrz.com). Veja
   [`apps/web/README.md`](apps/web/README.md).
-- `apps/blog` — blog e documentação, em construção. Começou como cópia de
-  `apps/web` e será diferenciado nos próximos passos.
+- `apps/blog` — [blog](https://blog.brunosrz.com) com posts em Markdown,
+  séries e arquivo. Veja [como publicar](apps/blog/README.md).
 - `packages/` — reservado para pacotes compartilhados futuros (UI/tema);
   cada app mantém suas próprias configurações. Veja
   [`packages/README.md`](packages/README.md).

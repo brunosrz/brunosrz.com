@@ -90,14 +90,3 @@ describe("scaffold tooling", () => {
     );
   });
 });
-
-describe("portfolio project references", () => {
-  it("links Vectora to its feature overview", () => {
-    expect(readme).toMatch(/\[Vectora\]\(https:\/\/vectora\.chat\/features\)/);
-  });
-
-  it("does not misattribute Vectora as Delivery Express", () => {
-    expect(readme).not.toMatch(/Delivery Express \([^)]*vectora\.chat/);
-    expect(readme).toContain("Ability System e Delivery Express");
-  });
-});

@@ -1,120 +1,122 @@
 import { expect, test } from "@playwright/test";
 
-const localizedPages = [
-  {
-    locale: "en",
-    path: "/en/",
-    title: /Software Engineer/,
-    socialImage: "https://www.brunosrz.com/social-card-en.png",
-  },
-  {
-    locale: "pt-BR",
-    path: "/pt-BR/",
-    title: /Engenheiro de Software/,
-    socialImage: "https://www.brunosrz.com/social-card-pt-BR.png",
-  },
-] as const;
+const origin = "https://blog.brunosrz.com";
 
-for (const pageSeo of localizedPages) {
-  test(`serves SSR SEO metadata for ${pageSeo.locale}`, async ({
+test("opening the domain keeps the reader on the blog", async ({
+  page,
+  baseURL,
+}) => {
+  await page.goto("/");
+  expect(new URL(page.url()).origin).toBe(baseURL);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /^https:\/\/blog\.brunosrz\.com\/(en|pt-BR)\/$/,
+  );
+  await expect(page.locator("main h1")).toContainText(/blog/i);
+  await expect(page.locator("main .posts a").first()).toBeVisible();
+});
+
+for (const locale of ["pt-BR", "en"]) {
+  test(`renders a localized blog index in ${locale}`, async ({
     page,
     request,
   }) => {
-    // Read the server response independently of Vite's browser reloads.
-    const response = await request.get(pageSeo.path);
+    const path = "/" + locale + "/";
+    const response = await request.get(path);
     expect(response.status()).toBe(200);
-
-    const initialHtml = await response.text();
-    const htmlTag = initialHtml.match(/<html\b[^>]*>/i)?.[0] ?? "";
-    expect(htmlTag).toMatch(new RegExp(`\\blang="${pageSeo.locale}"`));
-
-    const canonicalTag = initialHtml.match(
-      /<link\b(?=[^>]*\brel="canonical")[^>]*>/i,
-    )?.[0];
-    expect(canonicalTag).toContain(
-      `href="https://www.brunosrz.com${pageSeo.path}"`,
-    );
-
-    for (const [locale, path] of [
-      ["en", "/en/"],
-      ["pt-BR", "/pt-BR/"],
-    ] as const) {
-      const alternateTag = initialHtml.match(
-        new RegExp(`<link\\b(?=[^>]*\\bhreflang="${locale}")[^>]*>`, "i"),
-      )?.[0];
-      expect(alternateTag).toContain(`href="https://www.brunosrz.com${path}"`);
-    }
-
-    const socialImageTag = initialHtml.match(
-      /<meta\b(?=[^>]*\bproperty="og:image")[^>]*>/i,
-    )?.[0];
-    expect(socialImageTag).toContain(`content="${pageSeo.socialImage}"`);
-
-    const jsonLd = initialHtml.match(
-      /<script\b(?=[^>]*\btype="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/i,
-    )?.[1];
-    expect(jsonLd).toBeDefined();
-    expect(JSON.parse(jsonLd ?? "{}")).toMatchObject({
-      "@type": "ProfilePage",
-      inLanguage: pageSeo.locale,
-      mainEntity: {
-        "@type": "Person",
-        name: "Bruno Soares",
-      },
-    });
-
-    const navigation = await page.goto(pageSeo.path);
-    expect(navigation?.status()).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("lang", pageSeo.locale);
-    await expect(page).toHaveTitle(pageSeo.title);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    const html = await response.text();
+    expect(html).toContain(`lang="${locale}"`);
+    expect(html).toContain("Capítulo 09");
+    expect(html).toContain(`rel="canonical" href="${origin}${path}"`);
+    expect(html).not.toContain("ProfilePage");
+    await page.goto(path);
+    await expect(page).toHaveTitle(/blog/i);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       "content",
-      /.+/,
-    );
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-      "href",
-      `https://www.brunosrz.com${pageSeo.path}`,
-    );
-    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute(
-      "href",
-      "https://www.brunosrz.com/en/",
-    );
-    await expect(page.locator('link[hreflang="pt-BR"]')).toHaveAttribute(
-      "href",
-      "https://www.brunosrz.com/pt-BR/",
+      origin + path,
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      pageSeo.socialImage,
+      origin + "/village.jpg",
     );
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
-      "content",
-      "summary_large_image",
-    );
-    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
-      "href",
-      `/site-${pageSeo.locale}.webmanifest`,
-    );
-
-    const profileData = await page
+    const schema = await page
       .locator('script[type="application/ld+json"]')
-      .evaluate((node) => JSON.parse(node.textContent ?? "{}"));
-    expect(profileData).toMatchObject({
-      "@type": "ProfilePage",
-      inLanguage: pageSeo.locale,
-      mainEntity: {
-        "@type": "Person",
-        name: "Bruno Soares",
-      },
+      .textContent();
+    expect(JSON.parse(schema ?? "{}")).toMatchObject({
+      "@type": "Blog",
+      url: origin + path,
+      inLanguage: locale,
     });
-
-    const manifest = await page.request.get(
-      `/site-${pageSeo.locale}.webmanifest`,
+    for (const lang of ["en", "pt-BR"]) {
+      await expect(page.locator(`link[hreflang="${lang}"]`)).toHaveAttribute(
+        "href",
+        origin + "/" + lang + "/",
+      );
+    }
+    const chapters = page.locator('.posts a[href*="/naruto-what-if/"]');
+    const titles = await chapters.allTextContents();
+    const first = titles.findIndex((title) =>
+      title.includes("Almoços em Família"),
     );
-    expect(manifest.status()).toBe(200);
-    await expect(manifest.json()).resolves.toMatchObject({
-      lang: pageSeo.locale,
-      start_url: pageSeo.path,
-    });
+    const ninth = titles.findIndex((title) =>
+      title.includes("Primeiras Palavras"),
+    );
+    expect(ninth).toBeGreaterThanOrEqual(0);
+    expect(first).toBeGreaterThan(ninth);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
   });
 }
+
+test("opens the series and navigates from chapter to chapter", async ({
+  page,
+}) => {
+  await page.goto("/pt-BR/");
+  await page.getByRole("link", { name: "Ver série" }).click();
+  await expect(page.locator("article")).toContainText("Masashi Kishimoto");
+  await page.getByRole("link", { name: "Começar a ler" }).click();
+  await expect(page.locator("h1")).toContainText("Almoços em Família");
+  await page.getByRole("link", { name: "Próximo" }).click();
+  await expect(page.locator("h1")).toContainText("A Noite da Raposa");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    origin + "/pt-BR/naruto-what-if/chapter-02-night-of-the-fox",
+  );
+  await page.getByRole("link", { name: "Anterior" }).click();
+  await expect(page.locator("h1")).toContainText("Almoços em Família");
+});
+
+test("searches titles without accents, closes search and remembers the theme", async ({
+  page,
+}) => {
+  await page.goto("/pt-BR/archive");
+  await page.getByRole("button", { name: "Alternar tema" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Buscar publicações" }).click();
+  const search = page.getByRole("searchbox");
+  await search.fill("almoços inventados");
+  await expect(page.getByRole("status")).toContainText("Nenhuma");
+  await search.fill("almocos familia");
+  await page.getByRole("dialog").getByRole("link").click();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator("h1")).toContainText("Almoços em Família");
+});
+
+test("serves feeds without locale redirects and returns 404 for absent content", async ({
+  request,
+}) => {
+  for (const name of ["sitemap", "rss"]) {
+    const result = await request.get("/" + name + ".xml", { maxRedirects: 0 });
+    expect(result.status()).toBe(200);
+    expect(result.headers()["content-type"]).toContain("xml");
+    expect(await result.text()).toContain(
+      origin + "/pt-BR/naruto-what-if/chapter-09-first-words",
+    );
+  }
+  expect((await request.get("/pt-BR/posts/unknown")).status()).toBe(404);
+});
