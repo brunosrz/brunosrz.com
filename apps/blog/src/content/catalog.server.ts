@@ -1,4 +1,5 @@
 import { parseMarkdown, renderMarkdown } from "../lib/markdown";
+import type { Locale } from "../paraglide/runtime.js";
 
 const files = import.meta.glob<string>(
   "../../content/{naruto-what-if,posts}/*.md",
@@ -30,6 +31,7 @@ export function readPost(source: string, series: boolean) {
   ) {
     throw new Error("Invalid post metadata: " + String(title ?? slug));
   }
+  const locale: Locale = language === "en" ? "en" : "pt-BR";
   const heading = body.trimStart().match(/^# (.+)\n/);
   const content = heading ? body.trimStart().slice(heading[0].length) : body;
   return {
@@ -37,7 +39,7 @@ export function readPost(source: string, series: boolean) {
     title,
     description,
     date,
-    language: language === "en" ? "en" : "pt-BR",
+    language: locale,
     chapter: series && typeof chapter === "number" ? chapter : null,
     heading: heading?.[1] ?? title,
     minutes: Math.max(1, Math.ceil(content.trim().split(/\s+/).length / 220)),

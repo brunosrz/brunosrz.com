@@ -85,7 +85,23 @@ SCons da raiz e executa os mesmos preflights.
 
 ## SEO e compartilhamento
 
-O servidor gera [sitemap.xml](https://blog.brunosrz.com/sitemap.xml) e [rss.xml](https://blog.brunosrz.com/rss.xml) a partir do mesmo catálogo. Os endereços canônicos de capítulos e posts usam o idioma do texto. As prévias sociais usam `public/village.jpg`.
+O servidor gera [sitemap.xml](https://blog.brunosrz.com/sitemap.xml) e [rss.xml](https://blog.brunosrz.com/rss.xml) a partir do catálogo publicado. A home e o arquivo usam `hreflang` para português e inglês, com `x-default` apontando para inglês como no portfólio. A série, os capítulos e os posts mantêm o idioma do texto na URL canônica e nos cartões sociais, mesmo quando o leitor muda o idioma da interface.
+
+O HTML inicial inclui Open Graph, cartões do X e JSON-LD. A home usa `Blog`, o arquivo e a série usam `CollectionPage` e cada publicação usa `BlogPosting`. O autor tem o mesmo identificador do portfólio. O domínio canônico é `https://blog.brunosrz.com`, inclusive nas prévias da Vercel. Se ele mudar, revise `src/lib/seo.ts`, `public/robots.txt` e os cartões.
+
+Os cartões combinam o banner da vila em `public/village.jpg` com a marca e o texto de cada idioma. Para regenerar os JPEGs de 1200 × 630 px após editar os SVGs, execute em `apps/blog` com librsvg, FFmpeg e a fonte Liberation Sans instalados.
+
+```sh
+for locale in pt-BR en
+do
+  rsvg-convert "public/social-card-$locale.svg" |
+    ffmpeg -loglevel error -y -i pipe:0 -frames:v 1 -q:v 3 -pix_fmt yuvj420p "public/social-card-$locale.jpg"
+done
+```
+
+Confira o texto e o enquadramento nas duas versões. Os testes verificam o limite de 300 KB por cartão, as dimensões, as URLs e os metadados renderizados.
+
+## Verificações
 
 Instale os hooks locais e execute as verificações antes de abrir um pull request:
 

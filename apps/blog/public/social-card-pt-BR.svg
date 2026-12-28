@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Blog de Bruno Soares</title>
+  <defs>
+    <linearGradient id="shade">
+      <stop stop-color="#031126" stop-opacity=".97" />
+      <stop offset=".34" stop-color="#031126" stop-opacity=".87" />
+      <stop offset=".64" stop-color="#031126" stop-opacity=".39" />
+      <stop offset=".8" stop-color="#031126" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <image xlink:href="village.jpg" width="1200" height="630" />
+  <rect width="1200" height="630" fill="url(#shade)" />
+  <image xlink:href="favicon.svg" x="61" y="64" width="84" height="84" />
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="148" y="117" fill="#ffffff" font-size="33" font-weight="bold" letter-spacing="-1">brunosrz</text>
+    <text x="67" y="315" fill="#ffffff" font-size="72" font-weight="bold" letter-spacing="-2">Blog de Bruno Soares</text>
+    <text x="72" y="380" fill="#c6e5ff" font-size="31">Histórias em capítulos e textos avulsos</text>
+    <rect x="72" y="494" width="80" height="4" rx="2" fill="#70bdff" />
+    <text x="72" y="548" fill="#e3eefb" font-size="28">blog.brunosrz.com</text>
+  </g>
+</svg>

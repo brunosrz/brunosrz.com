@@ -1,5 +1,6 @@
 {
   "archive": "Archive",
+  "archive_description": "Browse Bruno Soares’ chapters and posts by year, including the Naruto — What If series.",
   "back": "Back home",
   "chapter": "Chapter",
   "chapters": "chapters",
@@ -20,6 +21,7 @@
   "series": "Series",
   "show_archive": "View archive",
   "skip": "Skip to content",
+  "social_alt": "Bruno Soares’ blog — a fox on a rooftop watches the moon over the village.",
   "start": "Start reading",
   "theme": "Toggle theme",
   "title": "Bruno Soares’ blog",
