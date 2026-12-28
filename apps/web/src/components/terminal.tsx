@@ -3018,7 +3018,7 @@ export function Terminal() {
               ["whoami", "the short version"],
               [
                 "projects [name]",
-                "list projects, or detail one (projects makefig)",
+                "list projects, or detail one (projects briefingjs)",
               ],
               ["stack", "the full stack, by layer"],
               ["contact", "where to find me"],
@@ -3038,7 +3038,7 @@ export function Terminal() {
               [null, "Play"],
               ["js <code>", "run JavaScript like the browser console (js 2+2)"],
               ["js", "enter JS mode — variables persist, .exit leaves"],
-              ["makefig build", "simulate a makefig build of this lab"],
+              ["briefingjs build", "simulate a briefingjs build of this lab"],
               ["open <target>", "open github, youtube, site or a project"],
               ["theme [light|dark]", "show or switch the site theme"],
               ["lang [pt|en]", "show or switch the language"],
@@ -3055,7 +3055,7 @@ export function Terminal() {
               ["whoami", "a versão curta"],
               [
                 "projetos [nome]",
-                "lista os projetos, ou detalha um (projetos makefig)",
+                "lista os projetos, ou detalha um (projetos briefingjs)",
               ],
               ["stack", "a stack completa, por camada"],
               ["contato", "onde me encontrar"],
@@ -3078,7 +3078,7 @@ export function Terminal() {
                 "roda JavaScript como o console do navegador (js 2+2)",
               ],
               ["js", "entra no modo JS — variáveis persistem, .exit sai"],
-              ["makefig build", "simula um build do makefig neste lab"],
+              ["briefingjs build", "simula um build do briefingjs neste lab"],
               ["abrir <alvo>", "abre github, youtube, site ou um projeto"],
               ["tema [claro|escuro]", "mostra ou troca o tema do site"],
               ["idioma [pt|en]", "mostra ou troca o idioma"],
@@ -3146,7 +3146,7 @@ export function Terminal() {
             ) {
               return textoAjudaProgramacao();
             }
-            if (alvo === "makefig") return comandos.makefig.run("--help");
+            if (alvo === "briefingjs") return comandos.briefingjs.run("--help");
             return textoAjuda();
           },
         },
@@ -3343,7 +3343,7 @@ export function Terminal() {
               .join("\n");
           },
         },
-        makefig: {
+        briefingjs: {
           comArgumento: true,
           run: (args: string) => {
             const sub = args.trim().toLowerCase();
@@ -3351,7 +3351,7 @@ export function Terminal() {
               return (
                 en()
                   ? [
-                      `${cor.verde("$")} makefig build lab/html`,
+                      `${cor.verde("$")} briefingjs build lab/html`,
                       "detecting project... plain HTML, no framework, no build step",
                       "capturing routes... / × mobile, tablet, laptop, widescreen (4 screens)",
                       "theme... 13 light variables · 13 dark, dark by default",
@@ -3360,7 +3360,7 @@ export function Terminal() {
                       `output... dist/html.json + dist/html.fig ${cor.verde("✓")}`,
                     ]
                   : [
-                      `${cor.verde("$")} makefig build lab/html`,
+                      `${cor.verde("$")} briefingjs build lab/html`,
                       "detectando projeto... HTML puro, sem framework e sem etapa de build",
                       "capturando rotas... / × mobile, tablet, laptop, widescreen (4 telas)",
                       "theme... 13 variáveis claras · 13 escuras, padrão escuro",
@@ -3377,12 +3377,12 @@ export function Terminal() {
             }
             if (sub === "" || sub === "--help" || sub === "help") {
               return en()
-                ? "makefig — code ⇄ Figma\n  makefig build   simulate a build of this lab\n  makefig prova   what the .txt proof is for"
-                : "makefig — código ⇄ Figma\n  makefig build   simula um build deste lab\n  makefig prova   pra que serve a prova .txt";
+                ? "briefingjs — code ⇄ Figma\n  briefingjs build   simulate a build of this lab\n  briefingjs prova   what the .txt proof is for"
+                : "briefingjs — código ⇄ Figma\n  briefingjs build   simula um build deste lab\n  briefingjs prova   pra que serve a prova .txt";
             }
             return en()
-              ? `makefig: unknown command "${sub}" — try makefig --help`
-              : `makefig: comando desconhecido "${sub}" — tenta makefig --help`;
+              ? `briefingjs: unknown command "${sub}" — try briefingjs --help`
+              : `briefingjs: comando desconhecido "${sub}" — tenta briefingjs --help`;
           },
         },
         abrir: {
@@ -3691,9 +3691,9 @@ export function Terminal() {
         theme: () => ["light", "dark"],
         idioma: () => ["pt", "en"],
         lang: () => ["pt", "en"],
-        makefig: () => ["build", "prova", "--help"],
-        help: () => ["js", "matematica", "programacao", "makefig"],
-        ajuda: () => ["js", "matematica", "programacao", "makefig"],
+        briefingjs: () => ["build", "prova", "--help"],
+        help: () => ["js", "matematica", "programacao", "briefingjs"],
+        ajuda: () => ["js", "matematica", "programacao", "briefingjs"],
       };
       function completar() {
         if (modoJs) return;
@@ -3910,7 +3910,7 @@ export function Terminal() {
       <p className="dica pg-status">
         {t(
           idioma,
-          'Comandos: help, print("oi"), 2+10, projetos, makefig build',
+          'Comandos: help, print("oi"), 2+10, projetos, briefingjs build',
         )}
       </p>
     </div>

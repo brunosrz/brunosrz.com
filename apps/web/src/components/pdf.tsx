@@ -12,7 +12,7 @@ import { useLab, type Idioma } from "../store";
 // mesma câmera (zoom dentro do viewport + pan/pinch) e mesmos
 // controles flutuantes estilo player. Só a cola muda: React +
 // Zustand no lugar do DOM/estado globais do html.
-// Relatório técnico do makefig gerado na hora, em várias páginas:
+// Relatório técnico do briefingjs gerado na hora, em várias páginas:
 // títulos, parágrafos, listas, métricas, tabelas e rodapé com
 // paginação — navegação anterior/próxima e zoom fazem sentido.
 // Cada página nasce da altura do conteúdo, não de folha A4 fixa.
@@ -33,13 +33,13 @@ interface Relatorio {
 
 const relatorioPdf: Record<Idioma, Relatorio> = {
   pt: {
-    rodape: "makefig — relatório técnico",
+    rodape: "briefingjs — relatório técnico",
     paginas: [
       [
         [
           "capa",
           "RELATÓRIO TÉCNICO",
-          "makefig: código ⇄ Figma, sem redesenhar",
+          "briefingjs: código ⇄ Figma, sem redesenhar",
           "Um motor de conversão, quatro peças e uma regra simples: o código continua sendo a fonte da verdade; o Figma vira um espelho fiel dele.",
         ],
         [
@@ -192,13 +192,13 @@ const relatorioPdf: Record<Idioma, Relatorio> = {
     ],
   },
   en: {
-    rodape: "makefig — technical report",
+    rodape: "briefingjs — technical report",
     paginas: [
       [
         [
           "capa",
           "TECHNICAL REPORT",
-          "makefig: code ⇄ Figma, without redrawing",
+          "briefingjs: code ⇄ Figma, without redrawing",
           "One conversion engine, four pieces and a simple rule: code stays the source of truth; Figma becomes a faithful mirror of it.",
         ],
         [
@@ -1171,15 +1171,15 @@ export function Pdf() {
       : t(
           idioma,
           aviso.tipo === "pronto"
-            ? "Relatório técnico do makefig renderizado com pdfjs. Arraste pra navegar; a roda do mouse dá zoom dentro da página."
-            : "Relatório técnico do makefig em PDF via pdfjs. Arraste pra navegar; a roda do mouse dá zoom dentro da página.",
+            ? "Relatório técnico do briefingjs renderizado com pdfjs. Arraste pra navegar; a roda do mouse dá zoom dentro da página."
+            : "Relatório técnico do briefingjs em PDF via pdfjs. Arraste pra navegar; a roda do mouse dá zoom dentro da página.",
         );
 
   return (
     <div className="tab-painel pg-janela" data-painel="pdf">
       <div className="pg-topo">
         <span className="pg-titulo">
-          {t(idioma, "~/brunosrz/playground/relatorio-makefig.pdf")}
+          {t(idioma, "~/brunosrz/playground/relatorio-briefingjs.pdf")}
         </span>
         <span className="pg-meta">pdfjs</span>
       </div>
@@ -1187,7 +1187,7 @@ export function Pdf() {
         <canvas
           ref={canvasRef}
           id="pdf-canvas"
-          aria-label={t(idioma, "Relatório técnico do makefig em PDF")}
+          aria-label={t(idioma, "Relatório técnico do briefingjs em PDF")}
         />
         <div className="pdf-controles">
           <button

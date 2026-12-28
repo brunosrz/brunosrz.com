@@ -11,7 +11,8 @@ type EditorMonaco = MonacoNs.editor.IStandaloneCodeEditor;
 type TerminalSaida = InstanceType<typeof import("@xterm/xterm").Terminal>;
 type FitSaida = InstanceType<typeof import("@xterm/addon-fit").FitAddon>;
 
-type ArquivoId = "makefig" | "vectora" | "imagens" | "healthcheck" | "ability";
+type ArquivoId =
+  "briefingjs" | "vectora" | "imagens" | "healthcheck" | "ability";
 type Linguagem = "typescript" | "rust" | "python" | "go" | "gdscript";
 
 interface ArquivoEditor {
@@ -25,19 +26,19 @@ interface ArquivoEditor {
 const en = () => useLab.getState().idioma === "en";
 
 // Arquivo atual vem da store (sobrevive ao desmonte da aba);
-// valor fora da lista cai no makefig, como a sanitização dela.
+// valor fora da lista cai no briefingjs, como a sanitização dela.
 function arquivoAtual(): ArquivoId {
   const salvo = useLab.getState().arquivo;
-  return salvo in arquivos ? (salvo as ArquivoId) : "makefig";
+  return salvo in arquivos ? (salvo as ArquivoId) : "briefingjs";
 }
 
 // ---------- playground: Monaco ----------
 // Porte fiel do lab/html (js/main.js): os cinco arquivos
 // completos PT/EN e as saídas simuladas são os mesmos.
 const arquivos: Record<ArquivoId, ArquivoEditor> = {
-  makefig: {
+  briefingjs: {
     linguagem: "typescript",
-    codigo: `// makefig — builder: código ⇄ Figma, sem redesenhar
+    codigo: `// briefingjs — builder: código ⇄ Figma, sem redesenhar
 // Sobe o app do jeito que ele já sobe, captura cada rota nos
 // quatro tamanhos e reconhece componente por repetição de
 // estrutura: componente uma vez, o resto vira instância.
@@ -50,7 +51,7 @@ function capturar(projeto) {
     theme: { claro: 13, escuro: 13 },
     nos: [
       { assinatura: "article.card", texto: "Vectora" },
-      { assinatura: "article.card", texto: "makefig" },
+      { assinatura: "article.card", texto: "briefingjs" },
       { assinatura: "article.card", texto: "bau-de-berries" },
       { assinatura: "article.card", texto: "hotel" },
       { assinatura: "article.card", texto: "Vectora Bot" },
@@ -93,7 +94,7 @@ export function build(projeto) {
 }
 
 const resultado = build({ nome: "lab/html", rotas: ["/"] });
-console.log("makefig build " + resultado.projeto);
+console.log("briefingjs build " + resultado.projeto);
 console.log("telas: " + resultado.telas.length + " (rota × tamanho)");
 for (const c of resultado.componentes) {
   console.log("componente " + c.nome + " ×" + c.instancias + " instâncias");
@@ -106,7 +107,7 @@ console.log(
     " escuras",
 );
 console.log("prova: " + resultado.prova.join(" + "));`,
-    codigoEn: `// makefig — builder: code ⇄ Figma, without redesigning
+    codigoEn: `// briefingjs — builder: code ⇄ Figma, without redesigning
 // Boots the app the way it already boots, captures each route
 // at four sizes and recognizes components by repeated
 // structure: component once, the rest becomes instances.
@@ -119,7 +120,7 @@ function capture(project) {
     theme: { light: 13, dark: 13 },
     nodes: [
       { signature: "article.card", text: "Vectora" },
-      { signature: "article.card", text: "makefig" },
+      { signature: "article.card", text: "briefingjs" },
       { signature: "article.card", text: "bau-de-berries" },
       { signature: "article.card", text: "hotel" },
       { signature: "article.card", text: "Vectora Bot" },
@@ -162,7 +163,7 @@ export function build(project) {
 }
 
 const result = build({ name: "lab/html", routes: ["/"] });
-console.log("makefig build " + result.project);
+console.log("briefingjs build " + result.project);
 console.log("screens: " + result.screens.length + " (route × size)");
 for (const c of result.components) {
   console.log("component " + c.name + " ×" + c.instances + " instances");
@@ -640,13 +641,13 @@ if __name__ == "__main__":
     saida: `$ python3 otimizar_imagens.py public
 [ok] hero.jpg: 1840 KB -> 212 KB
 [ok] projetos/vectora.png: 960 KB -> 118 KB
-[ok] projetos/makefig.png: 1210 KB -> 154 KB
+[ok] projetos/briefingjs.png: 1210 KB -> 154 KB
 [ok] social-card.png: 640 KB -> 96 KB
 Total: 4.7 MB -> 0.6 MB (88% menor)`,
     saidaEn: `$ python3 optimize_images.py public
 [ok] hero.jpg: 1840 KB -> 212 KB
 [ok] projects/vectora.png: 960 KB -> 118 KB
-[ok] projects/makefig.png: 1210 KB -> 154 KB
+[ok] projects/briefingjs.png: 1210 KB -> 154 KB
 [ok] social-card.png: 640 KB -> 96 KB
 Total: 4.7 MB -> 0.6 MB (88% smaller)`,
   },
@@ -684,7 +685,7 @@ type Resultado struct {
 
 var alvos = []Alvo{
 	{"site", "https://brunosrz.com"},
-	{"makefig", "https://github.com/brunosrz/makefig"},
+	{"briefingjs", "https://github.com/brunosrz/briefingjs"},
 	{"github", "https://github.com/brunosrz"},
 }
 
@@ -777,7 +778,7 @@ type Result struct {
 
 var targets = []Target{
 	{"site", "https://brunosrz.com"},
-	{"makefig", "https://github.com/brunosrz/makefig"},
+	{"briefingjs", "https://github.com/brunosrz/briefingjs"},
 	{"github", "https://github.com/brunosrz"},
 }
 
@@ -842,12 +843,12 @@ func main() {
     // `go run healthcheck.go` do exemplo.
     saida: `$ go run healthcheck.go
 [ok] github: 200 em 231ms
-[ok] makefig: 200 em 198ms
+[ok] briefingjs: 200 em 198ms
 [ok] site: 200 em 164ms
 tudo no ar`,
     saidaEn: `$ go run healthcheck.go
 [ok] github: 200 in 231ms
-[ok] makefig: 200 in 198ms
+[ok] briefingjs: 200 in 198ms
 [ok] site: 200 in 164ms
 all up`,
   },
@@ -1359,16 +1360,16 @@ function nomeArquivoEditor(): string {
     return en() ? "optimize_images.py" : "otimizar_imagens.py";
   }
   const nomes: Partial<Record<ArquivoId, string>> = {
-    makefig: "makefig.ts",
+    briefingjs: "briefingjs.ts",
     vectora: "vectora.rs",
     healthcheck: "healthcheck.go",
     ability: "player_fighter.gd",
   };
-  return nomes[arquivoAtual()] ?? "makefig.ts";
+  return nomes[arquivoAtual()] ?? "briefingjs.ts";
 }
 function comandoEditor(): string {
   const arquivo = nomeArquivoEditor();
-  if (arquivoAtual() === "makefig") return `$ tsc --noEmit ${arquivo}`;
+  if (arquivoAtual() === "briefingjs") return `$ tsc --noEmit ${arquivo}`;
   if (arquivoAtual() === "vectora") return "$ cargo run";
   if (arquivoAtual() === "imagens") return `$ python3 ${arquivo} public`;
   if (arquivoAtual() === "healthcheck") return `$ go run ${arquivo}`;
@@ -2193,7 +2194,7 @@ function primeiroErroTreeSitter(no: TreeSitterNode): {
 // cleanup; o que precisa sobreviver (código editado, saída,
 // arquivo) mora na store, igual ao estado do lab/html.
 const ABAS_ARQUIVO: { id: ArquivoId; rotulo: string }[] = [
-  { id: "makefig", rotulo: "makefig.ts" },
+  { id: "briefingjs", rotulo: "briefingjs.ts" },
   { id: "vectora", rotulo: "vectora.rs" },
   { id: "imagens", rotulo: "otimizar_imagens.py" },
   { id: "healthcheck", rotulo: "healthcheck.go" },
@@ -2201,7 +2202,7 @@ const ABAS_ARQUIVO: { id: ArquivoId; rotulo: string }[] = [
 ];
 
 // Workers do Monaco saem dos pacotes via `?worker` do Vite; o
-// de TypeScript é o que dá hover/diagnóstico no makefig.ts.
+// de TypeScript é o que dá hover/diagnóstico no briefingjs.ts.
 async function workerMonaco(rotulo: string): Promise<Worker> {
   switch (rotulo) {
     case "typescript":
