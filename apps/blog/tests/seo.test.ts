@@ -1,15 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
-const rootRoute = await readFile("src/routes/__root.tsx", "utf8");
+import { rss, sitemap } from "../src/content/feeds.server";
+import { summaries } from "../src/content/catalog.server";
+
 const faviconSvg = await readFile("public/favicon.svg", "utf8");
 const robots = await readFile("public/robots.txt", "utf8");
-const sitemap = await readFile("public/sitemap.xml", "utf8");
-const socialCards = await Promise.all(
-  ["en", "pt-BR"].map((locale) =>
-    readFile(`public/social-card-${locale}.svg`, "utf8"),
-  ),
-);
 const manifests = (await Promise.all(
   ["en", "pt-BR"].map(async (locale) =>
     JSON.parse(await readFile(`public/site-${locale}.webmanifest`, "utf8")),
@@ -27,40 +23,32 @@ function readPngDimensions(png: Buffer): { width: number; height: number } {
   };
 }
 
-describe("portfolio SEO assets", () => {
-  it("serves localized search and social metadata from the root route", () => {
-    expect(rootRoute).toContain("m.meta_title()");
-    expect(rootRoute).toContain("m.meta_description()");
-    expect(rootRoute).toContain('const siteUrl = "https://www.brunosrz.com"');
-    expect(rootRoute).not.toContain("brunosrz.vercel.app");
-    expect(rootRoute).toContain('"/pt-BR/" : "/en/"');
-    expect(rootRoute).toContain('hrefLang: "pt-BR"');
-    expect(rootRoute).toContain('hrefLang: "x-default"');
-    expect(rootRoute).toContain("og:image");
-    expect(rootRoute).toContain("twitter:card");
-    expect(rootRoute).toContain('href: "/favicon.svg"');
-    expect(rootRoute).toContain('"@type": "ProfilePage"');
-    expect(rootRoute).toContain('"@type": "Person"');
+describe("blog SEO assets", () => {
+  it("uses the blog domain in robots, sitemap and the feed", () => {
+    const origin = "https://blog.brunosrz.com";
+    expect(robots).toContain("Sitemap: " + origin + "/sitemap.xml");
+    const parse = (text: string) =>
+      new DOMParser().parseFromString(text, "application/xml");
+    const map = parse(sitemap);
+    const feed = parse(rss);
+    expect(map.querySelector("parsererror")).toBeNull();
+    expect(feed.querySelector("parsererror")).toBeNull();
+    const urls = Array.from(
+      map.querySelectorAll("loc"),
+      (item) => item.textContent,
+    );
+    expect(urls).toContain(origin + "/pt-BR/");
+    expect(urls).toContain(origin + "/en/");
+    expect(urls.every((url) => url.startsWith(origin + "/"))).toBe(true);
+    const links = Array.from(
+      feed.querySelectorAll("item link"),
+      (link) => link.textContent,
+    );
+    expect(links).toHaveLength(summaries.length);
+    expect(new Set(links).size).toBe(links.length);
+    for (const link of links) expect(urls).toContain(link);
   });
-
-  it("publishes a crawlable sitemap and robots policy for both locales", () => {
-    expect(robots).toContain("Allow: /");
-    expect(robots).toContain("https://www.brunosrz.com/sitemap.xml");
-    expect(sitemap).toContain("https://www.brunosrz.com/en/");
-    expect(sitemap).toContain("https://www.brunosrz.com/pt-BR/");
-    expect(robots).not.toContain("brunosrz.vercel.app");
-    expect(sitemap).not.toContain("brunosrz.vercel.app");
-    expect(sitemap).toContain('hreflang="x-default"');
-  });
-
-  it("uses the official domain in both social card sources", () => {
-    for (const socialCard of socialCards) {
-      expect(socialCard).toContain("brunosrz.com");
-      expect(socialCard).not.toContain("brunosrz.vercel.app");
-    }
-  });
-
-  it("ships square favicon variants and correctly sized social cards", async () => {
+  it("ships square favicon variants and blog manifests", async () => {
     expect(faviconSvg).toContain('viewBox="0 0 64 64"');
     for (const [file, size] of [
       ["public/favicon-16x16.png", 16],
@@ -84,21 +72,6 @@ describe("portfolio SEO assets", () => {
         "512x512",
       ]);
     }
-    expect(
-      readPngDimensions(await readFile("public/social-card-en.png")),
-    ).toEqual({
-      width: 1200,
-      height: 630,
-    });
-    expect(
-      readPngDimensions(await readFile("public/social-card-pt-BR.png")),
-    ).toEqual({ width: 1200, height: 630 });
-    expect(
-      (await readFile("public/social-card-en.png")).byteLength,
-    ).toBeLessThan(300_000);
-    expect(
-      (await readFile("public/social-card-pt-BR.png")).byteLength,
-    ).toBeLessThan(300_000);
     expect((await readFile("public/favicon.ico")).subarray(0, 4)).toEqual(
       Buffer.from([0, 0, 1, 0]),
     );

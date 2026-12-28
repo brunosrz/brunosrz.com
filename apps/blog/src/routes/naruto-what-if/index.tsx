@@ -1,44 +1,54 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { loadNarutoWhatIf } from "../../content/naruto-what-if";
+import { Link, createFileRoute, useLoaderData } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { PostList } from "../../components/PostList";
+import { chaptersInOrder } from "../../content/blog";
+import { pageHead } from "../../lib/seo";
+import * as m from "../../paraglide/messages.js";
 
 export const Route = createFileRoute("/naruto-what-if/")({
-  head: () => {
-    const series = loadNarutoWhatIf();
-    return {
-      meta: [
-        { title: `${series.title} — brunosrz` },
-        { name: "description", content: series.description },
-      ],
-    };
+  loader: async ({ parentMatchPromise }) => {
+    const parent = await parentMatchPromise;
+    return parent.loaderData?.series;
   },
-  component: SeriesPage,
+  head: ({ loaderData: series }) =>
+    series
+      ? pageHead(
+          "/naruto-what-if",
+          series.title + " · brunosrz",
+          series.description,
+          "CollectionPage",
+          series.language,
+        )
+      : {},
+  component: Series,
 });
-
-function SeriesPage() {
-  const series = loadNarutoWhatIf();
+function Series() {
+  const { series, posts } = useLoaderData({ from: "__root__" });
+  const chapters = chaptersInOrder(posts);
   return (
-    <main className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8">
-      <article
-        className="prose prose-invert max-w-none"
-        dangerouslySetInnerHTML={{ __html: series.html }}
-      />
-      <h2 className="mt-12 text-2xl font-bold">Capítulos</h2>
-      <ol className="mt-6 space-y-4">
-        {series.chapters.map((chapter) => (
-          <li key={chapter.slug}>
-            <Link
-              to="/naruto-what-if/$slug"
-              params={{ slug: chapter.slug }}
-              className="block rounded-lg border border-white/10 p-4 transition hover:border-white/30"
-            >
-              <span className="font-semibold">{chapter.title}</span>
-              <span className="mt-1 block text-sm text-white/70">
-                {chapter.description}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+    <main className="wrap narrow">
+      <Link className="back" to="/">
+        <ArrowLeft size={16} /> Blog
+      </Link>
+      <article className="article" lang={series.language}>
+        <h1>{series.title}</h1>
+        <img className="cover" src="/village.webp" alt="" />
+        <div dangerouslySetInnerHTML={{ __html: series.html }} />
+      </article>
+      {chapters[0] && (
+        <Link
+          className="cta"
+          to="/naruto-what-if/$slug"
+          params={{ slug: chapters[0].slug }}
+        >
+          {m.start()}
+          <ArrowRight size={16} />
+        </Link>
+      )}
+      <div className="section-title">
+        <h2>{m.toc()}</h2>
+      </div>
+      <PostList posts={chapters} />
     </main>
   );
 }

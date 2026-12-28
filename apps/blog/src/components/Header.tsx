@@ -1,112 +1,84 @@
+import { Link, useHydrated, useLocation } from "@tanstack/react-router";
+import { ArrowUpRight, Menu, X, Languages } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { getLocale, setLocale } from "../paraglide/runtime.js";
 import * as m from "../paraglide/messages.js";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import type { Post } from "../content/blog";
+import ThemeToggle from "./ThemeToggle";
+import Search from "./Search";
 
-type Locale = "en" | "pt-BR";
-
-const navigation = [
-  { href: "#sobre", label: () => m.nav_about() },
-  { href: "#projetos", label: () => m.nav_projects() },
-  { href: "#atuacao", label: () => m.nav_skills() },
-];
-
-export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuToggleRef = useRef<HTMLButtonElement>(null);
-  const locale = getLocale() as Locale;
-  const nextLocale: Locale = locale === "pt-BR" ? "en" : "pt-BR";
-
+export default function Header({ posts }: { posts: Post[] }) {
+  const hydrated = useHydrated();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const pt = getLocale() === "pt-BR";
+  const path = useLocation({ select: (location) => location.pathname });
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    if (!menuOpen) return;
-
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuToggleRef.current?.focus();
+    if (!open) return;
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
       }
     }
-
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [menuOpen]);
-
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open]);
   return (
-    <>
-      <a className="skip-link" href="#conteudo">
-        {m.skip_link()}
-      </a>
-      <header className="site-header">
-        <div className="site-header-inner">
-          <a className="wordmark" href="#inicio" aria-label={m.nav_home_aria()}>
-            <span className="wordmark-mark" aria-hidden="true">
-              b.
-            </span>
-            <span>brunosrz</span>
-          </a>
-
-          <nav
-            id="site-navigation"
-            className={`site-nav${menuOpen ? " is-open" : ""}`}
-            aria-label={m.nav_aria()}
+    <header
+      className="header"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="bar">
+        <Link to="/" className="brand" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">b.</span>brunosrz
+        </Link>
+        <nav id="nav" className={open ? "open" : ""}>
+          <Link
+            to="/"
+            activeOptions={{ exact: true }}
+            onClick={() => setOpen(false)}
           >
-            {navigation.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {item.label()}
-              </a>
-            ))}
-            <a
-              className="nav-cta"
-              href="#contato"
-              onClick={() => setMenuOpen(false)}
-            >
-              {m.nav_contact()}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </nav>
-
-          <div className="header-actions">
-            <button
-              type="button"
-              className="locale-toggle"
-              aria-label={m.language_toggle_aria({
-                current: locale === "en" ? "English" : "Português",
-                target: nextLocale === "en" ? "English" : "Português",
-              })}
-              aria-describedby="language-switch-to"
-              onClick={() => void setLocale(nextLocale)}
-            >
-              <span aria-hidden="true">{locale === "pt-BR" ? "PT" : "EN"}</span>
-              <span className="locale-toggle-divider" aria-hidden="true">
-                /
-              </span>
-              <span className="locale-toggle-next" aria-hidden="true">
-                {nextLocale === "pt-BR" ? "PT" : "EN"}
-              </span>
-            </button>
-            <span id="language-switch-to" className="sr-only" lang={nextLocale}>
-              {m.language_switch_to({
-                language: nextLocale === "en" ? "English" : "Português",
-              })}
-            </span>
-            <button
-              className="menu-toggle"
-              ref={menuToggleRef}
-              type="button"
-              aria-label={menuOpen ? m.nav_close_menu() : m.nav_open_menu()}
-              aria-expanded={menuOpen}
-              aria-controls="site-navigation"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+            Blog
+          </Link>
+          <Link to="/archive" onClick={() => setOpen(false)}>
+            {m.archive()}
+          </Link>
+          <a href="https://www.brunosrz.com/">
+            {m.portfolio()} <ArrowUpRight size={14} />
+          </a>
+        </nav>
+        <div className="tools">
+          <Search posts={posts} />
+          <button
+            className="icon language"
+            disabled={!hydrated}
+            type="button"
+            title={m.language()}
+            aria-label={m.language()}
+            onClick={() => void setLocale(pt ? "en" : "pt-BR")}
+          >
+            <Languages size={18} />
+            {pt ? "PT" : "EN"}
+          </button>
+          <ThemeToggle />
+          <button
+            type="button"
+            className="icon menu"
+            disabled={!hydrated}
+            ref={toggle}
+            aria-controls="nav"
+            aria-expanded={open}
+            aria-label={open ? m.close() : "Menu"}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

@@ -1,24 +1,27 @@
-# Portfólio de brunosrz
+# Blog de Bruno Soares
 
-**Site:** [www.brunosrz.com](https://www.brunosrz.com)
+[blog.brunosrz.com](https://blog.brunosrz.com) usa TanStack Start, Vite e Nitro para renderizar as páginas no servidor. Paraglide localiza a interface em português e inglês. Cada texto permanece no idioma em que foi escrito.
 
-Site pessoal de Bruno Soares, engenheiro de software autodidata com atuação em IA aplicada e produtos full stack. O portfólio reúne projetos, experiência prática e formas de contato; apresenta a trajetória de uma pessoa desenvolvedora, não de uma empresa.
+## Publicar
 
-## Projetos
+Crie `apps/blog/content/posts/meu-texto.md` com um slug único, data e metadados. Enquanto prepara o texto, use `draft: true`. Apenas `draft: false` entra no catálogo público.
 
-O portfólio destaca três projetos em seus estágios reais de desenvolvimento:
+```md
+---
+title: "Meu texto"
+description: "Resumo para a lista e a busca."
+date: 2026-12-28
+slug: "meu-texto"
+language: "pt-BR"
+draft: true
+---
 
-- [Vectora](https://vectora.chat/features): plataforma de engenharia de software com IA, agentes especializados, contexto de código e ferramentas integradas. Consulte a página de funcionalidades para detalhes e maturidade de cada capacidade.
-- [Ability System](https://github.com/brunosrz/AbilitySystem): framework open source em C++/GDExtension para Godot 4.x, em preparação para distribuição pública.
-- [Delivery Express](https://github.com/brunosrz/Delivery): produto B2B em desenvolvimento para cardápios, pedidos e operação de restaurantes. O site próprio em subdomínio faz parte de uma etapa futura.
+Primeiro parágrafo.
+```
 
-Os futuros sites de Ability System e Delivery Express serão publicados em subdomínios próprios quando estiverem prontos. Este repositório contém o portfólio pessoal.
+O post aparece em `/pt-BR/posts/meu-texto` quando publicado. A home lista os textos mais recentes e o arquivo agrupa por ano. A busca por título e resumo abre com Ctrl+K ou ⌘K. O leitor aceita títulos, parágrafos, ênfase, listas, citações, links e código em linha. HTML no Markdown é escapado.
 
-## Stack
-
-A aplicação usa TanStack Start, Vite, Tailwind CSS, Paraglide para português e inglês, Motion para animações e Bun para dependências e scripts. O layout é mobile first e também se adapta a tablets e desktops.
-
-Os endereços dos futuros sites dedicados são opcionais e configurados por `VITE_ABILITY_SYSTEM_SITE_URL` e `VITE_DELIVERY_EXPRESS_SITE_URL`. Enquanto os subdomínios não estiverem publicados, os cartões mostram que esses sites estão planejados. Use `.env.example` como referência e não versione arquivos `.env`.
+A série [Naruto — What If](https://blog.brunosrz.com/pt-BR/naruto-what-if) mantém o índice em `content/naruto-what-if/index.md`. Cada capítulo precisa de um número inteiro positivo em `chapter`. O índice segue a ordem de leitura. O corpo dos capítulos fica no servidor até a abertura da publicação.
 
 ## Requisitos
 
@@ -82,9 +85,7 @@ SCons da raiz e executa os mesmos preflights.
 
 ## SEO e compartilhamento
 
-O site publica metadados localizados em inglês e português, URLs canônicas e alternates `hreflang`, dados estruturados de perfil pessoal, sitemap, `robots.txt` e cartões Open Graph/X. O domínio oficial é `brunosrz.com`; como o host raiz redireciona permanentemente para `www.brunosrz.com`, esse é o host canônico usado em SEO. Se o domínio mudar, atualize as referências em `src/routes/__root.tsx`, `public/robots.txt`, `public/sitemap.xml` e nos cartões sociais. Os previews continuam apontando para o domínio canônico. Os arquivos de marca incluem SVG, ICO, PNGs em vários tamanhos e imagens sociais localizadas de 1200 × 630.
-
-Depois de publicar, verifique o HTML renderizado e os endpoints `/robots.txt`, `/sitemap.xml` e imagens sociais. Search Console, o teste de resultados avançados do Google e os depuradores de compartilhamento ajudam a validar rastreamento, dados estruturados e cards. A implementação não garante indexação nem atualização imediata dos caches das plataformas.
+O servidor gera [sitemap.xml](https://blog.brunosrz.com/sitemap.xml) e [rss.xml](https://blog.brunosrz.com/rss.xml) a partir do mesmo catálogo. Os endereços canônicos de capítulos e posts usam o idioma do texto. As prévias sociais usam `public/village.jpg`.
 
 Instale os hooks locais e execute as verificações antes de abrir um pull request:
 

@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { loadNarutoWhatIf } from "../src/content/naruto-what-if";
+import { posts, readPost, series } from "../src/content/catalog.server";
 import { parseMarkdown, renderMarkdown } from "../src/lib/markdown";
 
 describe("Naruto What If series", () => {
   it("publishes chapters 01-09 in order, none as draft", () => {
-    const series = loadNarutoWhatIf();
-    expect(series.chapters.map((chapter) => chapter.chapter)).toEqual([
+    const chapters = posts
+      .filter((post) => post.chapter && post.chapter <= 9)
+      .reverse();
+    expect(chapters.map((chapter) => chapter.chapter)).toEqual([
       1, 2, 3, 4, 5, 6, 7, 8, 9,
     ]);
-    for (const chapter of series.chapters) {
+    for (const chapter of chapters) {
       expect(chapter.slug).toMatch(/^chapter-0\d-/);
       expect(chapter.title).toContain("Naruto What If");
       expect(chapter.html).toContain("Masashi Kishimoto");
@@ -17,13 +19,29 @@ describe("Naruto What If series", () => {
   });
 
   it("credits the original author on the series index", () => {
-    const series = loadNarutoWhatIf();
     expect(series.html).toContain("sem fins lucrativos");
     expect(series.html).toContain("Masashi Kishimoto");
   });
 });
 
 describe("markdown renderer", () => {
+  it("excludes drafts and entries without a publication decision", () => {
+    expect(readPost("---\ndraft: true\n---\nPrivate", false)).toBeNull();
+    expect(readPost("# Private", false)).toBeNull();
+  });
+  it("indexes standalone posts without a chapter or a repeated title", () => {
+    const post = readPost(
+      "---\nslug: exemplo\ndate: 2026-12-01\ndraft: false\ntitle: Exemplo\ndescription: Resumo\n---\n# Exemplo\n\nTexto",
+      false,
+    );
+    expect(post).toMatchObject({
+      heading: "Exemplo",
+      chapter: null,
+      html: "<p>Texto</p>",
+      minutes: 1,
+    });
+  });
+
   it("reads frontmatter with Windows line endings", () => {
     const doc = parseMarkdown(
       "---\r\nslug: chapter-03\r\nchapter: 3\r\ndraft: false\r\n---\r\nTexto",
