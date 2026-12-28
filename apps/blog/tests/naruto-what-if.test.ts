@@ -24,6 +24,18 @@ describe("Naruto What If series", () => {
 });
 
 describe("markdown renderer", () => {
+  it("reads frontmatter with Windows line endings", () => {
+    const doc = parseMarkdown(
+      "---\r\nslug: chapter-03\r\nchapter: 3\r\ndraft: false\r\n---\r\nTexto",
+    );
+    expect(doc.frontmatter).toEqual({
+      slug: "chapter-03",
+      chapter: 3,
+      draft: false,
+    });
+    expect(doc.body).toBe("Texto");
+  });
+
   it("parses frontmatter and escapes raw HTML", () => {
     const doc = parseMarkdown(
       '---\ntitle: "Teste"\nchapter: 3\ndraft: false\n---\n\n# Oi\n\n<script>alert(1)</script> e **negrito**.',

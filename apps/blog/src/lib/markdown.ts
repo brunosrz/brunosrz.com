@@ -13,7 +13,9 @@ export interface MarkdownDocument {
 }
 
 export function parseMarkdown(source: string): MarkdownDocument {
-  const match = source.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const match = source
+    .replaceAll("\r\n", "\n")
+    .match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) return { frontmatter: {}, body: source };
   const frontmatter: Frontmatter = {};
   for (const line of match[1].split("\n")) {
