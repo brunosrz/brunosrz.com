@@ -245,7 +245,15 @@ const terminalPadrao = (): EstadoTerminal => ({
   aguardandoInput: null,
 });
 
-const ARQUIVOS = ["makefig", "vectora", "imagens", "healthcheck", "ability"];
+const ARQUIVOS = ["briefingjs", "vectora", "imagens", "healthcheck", "ability"];
+// Nome antigo do produto (makefig), só pra migrar estado salvo
+// anterior à renomeação pra briefingjs sem perder código/arquivo.
+const NOME_ANTIGO = "makefig";
+const migrarNome = (v: unknown): unknown =>
+  typeof v === "string" &&
+  (v === NOME_ANTIGO || v.startsWith(`${NOME_ANTIGO}/`))
+    ? `briefingjs${v.slice(NOME_ANTIGO.length)}`
+    : v;
 const textoSalvo = (v: unknown, max: number): string | null =>
   typeof v === "string" ? v.slice(0, max) : null;
 
@@ -256,7 +264,9 @@ function sanitizarCodigos(bruto: unknown): CodigosSalvos {
   if (!bruto || typeof bruto !== "object") return codigos;
   const salvo = bruto as Record<string, unknown>;
   for (const arquivo of ARQUIVOS) {
-    const porIdioma = salvo[arquivo];
+    const porIdioma =
+      salvo[arquivo] ??
+      (arquivo === "briefingjs" ? salvo[NOME_ANTIGO] : undefined);
     if (typeof porIdioma === "string") {
       const codigo = textoSalvo(porIdioma, 60000);
       if (codigo !== null) codigos[arquivo] = { pt: codigo };
@@ -356,7 +366,7 @@ export const useLab = create<EstadoLab>()(
       idioma: "pt",
       tema: "escuro",
       aba: "editor",
-      arquivo: "makefig",
+      arquivo: "briefingjs",
       codigos: {},
       saida: null,
       terminal: terminalPadrao(),
@@ -394,13 +404,17 @@ export const useLab = create<EstadoLab>()(
             whatsapp: formularioSalvo.whatsapp ?? "",
             mensagem: formularioSalvo.mensagem ?? "",
           },
+          arquivo: (migrarNome(salvo.arquivo) ??
+            atual.arquivo) as EstadoLab["arquivo"],
+          trajetoria: (migrarNome(salvo.trajetoria) ??
+            atual.trajetoria) as string,
           grafoNo:
             typeof salvo.grafoNo === "string"
-              ? salvo.grafoNo.slice(0, 160)
+              ? (migrarNome(salvo.grafoNo) as string).slice(0, 160)
               : null,
           grafoFoco:
             salvo.grafoCameraVersao === 2 && typeof salvo.grafoFoco === "string"
-              ? salvo.grafoFoco.slice(0, 160)
+              ? (migrarNome(salvo.grafoFoco) as string).slice(0, 160)
               : null,
           grafoVista: sanitizarVistaGrafo(salvo),
           grafoCameraVersao: salvo.grafoCameraVersao === 2 ? 2 : 0,
