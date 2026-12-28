@@ -37,14 +37,19 @@ bun run dev:blog   # blog, porta 3001
 
 ## Qualidade
 
-Na raiz, os comandos rodam nos dois apps:
+O GitHub Actions verifica o portfólio e o blog no Ubuntu. A Vercel faz o
+build e o deploy de cada site. Para rodar as verificações locais dos dois
+sites, use a raiz do monorepo:
 
 ```sh
 bun run lint
 bun run typecheck
 bun run test
-bun run build
 ```
+
+O Playwright inicia o Vite ao executar `bun run test:e2e` em `apps/web`
+ou `apps/blog`. Para reproduzir o build localmente, use `bun run build`
+na raiz.
 
 Há um único `SConstruct` na raiz do monorepo orquestrando os dois apps.
 Sem sufixo, o alvo roda em todos (`scons lint`, `scons typecheck`,

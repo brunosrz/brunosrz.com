@@ -21,9 +21,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "bun run start",
+    command: "bun run dev --host 127.0.0.1 --strictPort",
     url: "http://127.0.0.1:3001",
-    env: { PORT: "3001", HOST: "127.0.0.1" },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

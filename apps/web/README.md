@@ -93,15 +93,14 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-Os testes de ponta a ponta usam Chromium e o build Nitro de produção para verificar o HTML renderizado. Gere o build e instale o browser uma vez antes de executá-los localmente:
+O Playwright inicia o servidor de desenvolvimento e verifica o HTML renderizado pelo servidor no Chromium. Instale o navegador uma vez e rode os testes na pasta deste site:
 
 ```sh
 bunx playwright install chromium
-bun run build
 bun run test:e2e
 ```
 
-A CI executa os hooks, lint, tipagem, testes e build em Linux e Windows. Ela não publica o site automaticamente; deploys são iniciados manualmente pelo CLI.
+A CI executa os hooks, lint, tipagem e testes no Ubuntu. A Vercel faz o build e o deploy do site.
 
 ## Contribuição
 

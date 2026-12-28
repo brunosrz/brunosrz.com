@@ -16,11 +16,12 @@ const localizedPages = [
 ] as const;
 
 for (const pageSeo of localizedPages) {
-  test(`serves SSR SEO metadata for ${pageSeo.locale}`, async ({ page }) => {
-    const response = await page.goto(pageSeo.path);
-    if (!response) {
-      throw new Error(`No document response for ${pageSeo.path}`);
-    }
+  test(`serves SSR SEO metadata for ${pageSeo.locale}`, async ({
+    page,
+    request,
+  }) => {
+    // Read the server response independently of Vite's browser reloads.
+    const response = await request.get(pageSeo.path);
     expect(response.status()).toBe(200);
 
     const initialHtml = await response.text();
@@ -62,6 +63,8 @@ for (const pageSeo of localizedPages) {
       },
     });
 
+    const navigation = await page.goto(pageSeo.path);
+    expect(navigation?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", pageSeo.locale);
     await expect(page).toHaveTitle(pageSeo.title);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(

@@ -20,4 +20,4 @@ pre-commit run --all-files
 
 Use pre-commit 3.2.0 ou superior. O hook de formatação chama o Prettier instalado pelo projeto para manter a versão sincronizada com as dependências.
 
-Execute também, na raiz do monorepo, `scons lint`, `scons tests` e `scons build` (o `SConstruct` único da raiz roda os alvos nos dois apps; use sufixo, como `scons lint-web`, para um app só). Não inclua `.env`, tokens, arquivos de build ou mudanças sem relação com a issue.
+Na raiz do monorepo, execute `scons lint`, `scons typecheck` e `scons tests`. Use um sufixo, como `scons lint-web`, para verificar apenas um site. Confira o preview da Vercel para validar o build de produção. Não inclua `.env`, tokens, arquivos de build ou mudanças sem relação com a issue.
