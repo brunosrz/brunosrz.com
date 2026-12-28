@@ -1,5 +1,6 @@
 {
   "archive": "Arquivo",
+  "archive_description": "Explore por ano os capítulos e textos publicados por Bruno Soares, incluindo a série Naruto — What If.",
   "back": "Voltar ao início",
   "chapter": "Capítulo",
   "chapters": "capítulos",
@@ -20,6 +21,7 @@
   "series": "Série",
   "show_archive": "Ver arquivo",
   "skip": "Pular para o conteúdo",
+  "social_alt": "Blog de Bruno Soares — uma raposa no telhado observa a lua sobre a vila.",
   "start": "Começar a ler",
   "theme": "Alternar tema",
   "title": "Blog de Bruno Soares",

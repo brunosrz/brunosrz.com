@@ -1,43 +1,80 @@
-import { getLocale } from "../paraglide/runtime.js";
+import { getLocale, type Locale } from "../paraglide/runtime.js";
+import { social_alt } from "../paraglide/messages.js";
 
 export const site = "https://blog.brunosrz.com";
+const author = {
+  "@type": "Person",
+  "@id": "https://www.brunosrz.com/#person",
+  name: "Bruno Soares",
+  alternateName: "brunosrz",
+  url: "https://www.brunosrz.com/",
+  sameAs: ["https://github.com/brunosrz"],
+};
+
+export function alternates(path: string) {
+  return ["en", "pt-BR", "x-default"].map((hrefLang) => ({
+    rel: "alternate",
+    hrefLang,
+    href: site + "/" + (hrefLang === "pt-BR" ? "pt-BR" : "en") + path,
+  }));
+}
+
 export function pageHead(
   path: string,
   title: string,
   description: string,
   type: "Blog" | "CollectionPage" | "BlogPosting",
-  language?: string,
+  language?: Locale,
   date?: string,
 ) {
   const locale = language ?? getLocale();
   const url = site + "/" + locale + path;
-  const image = site + "/village.jpg";
+  const image = site + "/social-card-" + locale + ".jpg";
+  const alt = social_alt({}, { locale });
+  const blogId = site + "/" + locale + "/#blog";
+  const article = type === "BlogPosting";
   return {
     meta: [
       { title },
       { name: "description", content: description },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       {
         property: "og:type",
-        content: type === "BlogPosting" ? "article" : "website",
+        content: article ? "article" : "website",
       },
       { property: "og:site_name", content: "brunosrz Blog" },
       { property: "og:url", content: url },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: image },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: alt },
       { property: "og:locale", content: locale === "en" ? "en_US" : "pt_BR" },
+      ...(!language
+        ? [
+            {
+              property: "og:locale:alternate",
+              content: locale === "en" ? "pt_BR" : "en_US",
+            },
+          ]
+        : []),
+      ...(article && date
+        ? [
+            { property: "article:published_time", content: date },
+            { property: "article:author", content: author.url },
+          ]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
       { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: alt },
     ],
     links: [
       { rel: "canonical", href: url },
-      ...(!language
-        ? ["en", "pt-BR", "x-default"].map((hrefLang) => ({
-            rel: "alternate",
-            hrefLang,
-            href: site + "/" + (hrefLang === "en" ? "en" : "pt-BR") + path,
-          }))
-        : []),
+      ...(language ? [] : alternates(path)),
     ],
     scripts: [
       {
@@ -45,6 +82,10 @@ export function pageHead(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": type,
+          "@id":
+            type === "Blog"
+              ? blogId
+              : url + (article ? "#post" : "#collection"),
           name: title,
           headline: title,
           description,
@@ -52,11 +93,10 @@ export function pageHead(
           url,
           image,
           datePublished: date,
-          author: {
-            "@type": "Person",
-            name: "Bruno Soares",
-            url: "https://www.brunosrz.com/",
-          },
+          author,
+          mainEntityOfPage: article ? url : undefined,
+          isPartOf:
+            type === "Blog" ? undefined : { "@type": "Blog", "@id": blogId },
         }).replaceAll("<", "\\u003c"),
       },
     ],

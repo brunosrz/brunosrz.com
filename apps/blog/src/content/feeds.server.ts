@@ -1,5 +1,5 @@
-import { summaries } from "./catalog.server";
-import { site } from "../lib/seo";
+import { series, summaries } from "./catalog.server";
+import { alternates, site } from "../lib/seo";
 
 function xml(text: string) {
   return text
@@ -17,16 +17,25 @@ const entries = summaries.map((post) => ({
     (post.chapter ? "/naruto-what-if/" : "/posts/") +
     post.slug,
 }));
-const pages = [
-  "/pt-BR/",
-  "/en/",
-  "/pt-BR/archive",
-  "/en/archive",
-  "/pt-BR/naruto-what-if",
-].map((path) => site + path);
+const localizedPages = ["/", "/archive"].flatMap((path) => {
+  const variants = alternates(path);
+  const links = variants
+    .map(
+      ({ hrefLang, href }) =>
+        `<xhtml:link rel="alternate" hreflang="${hrefLang}" href="${xml(href)}" />`,
+    )
+    .join("\n");
+  return variants
+    .filter(({ hrefLang }) => hrefLang !== "x-default")
+    .map(({ href }) => `<url><loc>${xml(href)}</loc>\n${links}</url>`);
+});
+const publications = [
+  site + "/" + series.language + "/naruto-what-if",
+  ...entries.map((post) => post.url),
+].map((url) => `<url><loc>${xml(url)}</loc></url>`);
 export const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...pages, ...entries.map((post) => post.url)].map((url) => `<url><loc>${xml(url)}</loc></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[...localizedPages, ...publications].join("\n")}
 </urlset>`;
 
 export const rss = `<?xml version="1.0" encoding="UTF-8"?>

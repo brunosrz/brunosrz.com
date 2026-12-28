@@ -8,7 +8,7 @@ export const Route = createFileRoute("/archive")({
     pageHead(
       "/archive",
       m.archive() + " · brunosrz",
-      m.description(),
+      m.archive_description(),
       "CollectionPage",
     ),
   component: Archive,
