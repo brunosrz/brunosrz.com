@@ -60,13 +60,13 @@ export function PostList({ posts }: { posts: Post[] }) {
                 loading="lazy"
               />
             )}
-            <div className="meta">
-              <PostDate date={post.date} />
-              <ReadingTime post={post} />
-            </div>
             <div className="excerpt" lang={post.language}>
               <h3>{post.heading}</h3>
               <p>{post.description}</p>
+              <div className="meta">
+                <PostDate date={post.date} />
+                <ReadingTime post={post} />
+              </div>
             </div>
             <ArrowRight size={20} aria-hidden="true" />
           </PostLink>
