@@ -26,6 +26,7 @@ export default function Article({
           Bruno Soares <PostDate date={article.date} />
           <ReadingTime post={article} />
         </div>
+        {article.cover && <img className="cover" src={article.cover} alt="" />}
         <article
           lang={article.language}
           className="article"

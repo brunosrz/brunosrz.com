@@ -408,6 +408,15 @@ h2 {
 .cover {
   border-radius: 12px;
   margin: 24px 0 32px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.post-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
 }
 .article {
   font-size: 18px;
@@ -549,6 +558,9 @@ footer span {
   }
   .posts a {
     grid-template-columns: 165px 1fr 24px;
+  }
+  .posts a:has(.post-cover) {
+    grid-template-columns: 220px 165px 1fr 24px;
     gap: 20px;
     padding: 27px 0;
   }

@@ -18,6 +18,30 @@ describe("Naruto What If series", () => {
     }
   });
 
+  it("has a work cover and a chapter 01 cover", () => {
+    expect(series.cover).toBe("/covers/naruto-what-if/cover.webp");
+    const chapter01 = posts.find((post) => post.chapter === 1);
+    expect(chapter01?.cover).toBe(
+      "/covers/naruto-what-if/chapter-01-family-lunches.webp",
+    );
+    for (const post of posts) {
+      if (post.cover) {
+        expect(post.cover).toMatch(
+          /^\/covers\/naruto-what-if\/[a-z0-9-]+\.webp$/,
+        );
+      }
+    }
+  });
+
+  it("rejects a cover outside the covers folder", () => {
+    expect(() =>
+      readPost(
+        "---\nslug: exemplo\ndate: 2026-12-01\ndraft: false\ntitle: Exemplo\ndescription: Resumo\ncover: /etc/passwd\n---\n# Exemplo\n\nTexto",
+        false,
+      ),
+    ).toThrow("Invalid post metadata");
+  });
+
   it("credits the original author on the series index", () => {
     expect(series.html).toContain("sem fins lucrativos");
     expect(series.html).toContain("Masashi Kishimoto");

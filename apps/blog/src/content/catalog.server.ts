@@ -13,7 +13,7 @@ const files = import.meta.glob<string>(
 export function readPost(source: string, series: boolean) {
   const { frontmatter: fields, body } = parseMarkdown(source);
   if (fields.draft !== false) return null;
-  const { title, slug, date, description, chapter, language } = fields;
+  const { title, slug, date, description, chapter, language, cover } = fields;
   if (
     typeof title !== "string" ||
     !title ||
@@ -23,6 +23,11 @@ export function readPost(source: string, series: boolean) {
     typeof date !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
     !Number.isFinite(Date.parse(date)) ||
+    (cover !== undefined &&
+      (typeof cover !== "string" ||
+        !/^\/covers\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(
+          cover,
+        ))) ||
     (series &&
       slug !== "index" &&
       (typeof chapter !== "number" ||
@@ -41,6 +46,7 @@ export function readPost(source: string, series: boolean) {
     date,
     language: locale,
     chapter: series && typeof chapter === "number" ? chapter : null,
+    cover: typeof cover === "string" ? cover : null,
     heading: heading?.[1] ?? title,
     minutes: Math.max(1, Math.ceil(content.trim().split(/\s+/).length / 220)),
     html: renderMarkdown(content),

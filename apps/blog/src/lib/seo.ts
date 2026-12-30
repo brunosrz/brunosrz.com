@@ -26,10 +26,11 @@ export function pageHead(
   type: "Blog" | "CollectionPage" | "BlogPosting",
   language?: Locale,
   date?: string,
+  cover?: string | null,
 ) {
   const locale = language ?? getLocale();
   const url = site + "/" + locale + path;
-  const image = site + "/social-card-" + locale + ".jpg";
+  const image = cover ? site + cover : site + "/social-card-" + locale + ".jpg";
   const alt = social_alt({}, { locale });
   const blogId = site + "/" + locale + "/#blog";
   const article = type === "BlogPosting";
@@ -47,7 +48,10 @@ export function pageHead(
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: image },
-      { property: "og:image:type", content: "image/jpeg" },
+      {
+        property: "og:image:type",
+        content: cover ? "image/webp" : "image/jpeg",
+      },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: alt },
