@@ -148,7 +148,7 @@ a reconhecer: o orgulho e o medo morando no mesmo rosto.
 
 — Os professores querem adiantar ele de turma — disse Fugaku, um dia,
 enquanto os dois tomavam chá e as crianças dormiam a sesta no tatame, com
-Shiro deitado atravessado na porta como uma fechadura branca. — Dizem que
+Shiro deitado atravessado na porta como uma fechadura peluda. — Dizem que
 ele está entediado.
 
 — E ele está? — perguntou Hiashi.

@@ -298,8 +298,9 @@ coisa se mexendo dentro do colete.
 — Desculpa a demora — disse ele, abrindo o colete com cuidado. — Eu
 estava esperando ele acordar.
 
-Era um filhote branco, de orelhas ainda moles e olhos escuros muito
-atentos. Kakashi o colocou no tatame, entre Naruto e Hinata, e o filhote
+Era um filhote de husky, peludo demais para o tamanho dele: dorso e
+máscara pretos e cinza-escuros, rosto, peito e patas brancos, orelhas
+ainda moles e dois olhos azuis muito atentos. Kakashi o colocou no tatame, entre Naruto e Hinata, e o filhote
 farejou os dois, um de cada vez, com a seriedade de um profissional, antes
 de se deitar exatamente no meio, com a cabeça encostada na perna de
 Hinata e a pata sobre o pé de Naruto.
@@ -309,8 +310,9 @@ sala inteira olhando para ele. — Vai aprender a falar, a rastrear, a
 guardar. Achei que... os dois podiam crescer com ele. Não é só do Naruto.
 É dos dois.
 
-— Shiro — disse Hikari, olhando para o filhote branco entre as crianças. —
-Ele tem cara de Shiro.
+— Shiro — disse Hikari, olhando para o filhote entre as crianças, o
+rosto branco emoldurado pela máscara escura como neve no meio da
+sombra. — Ele tem cara de Shiro.
 
 — Shiro — concordou Hiashi, depois de um instante. — Combina com ele.
 
@@ -359,7 +361,7 @@ Academia com a mochila maior que as costas e a calma de um adulto pequeno.
 Naquela tarde, Fugaku apareceu na casa Hyuga sem avisar, do jeito que
 companheiros de guerra aparecem, e os dois ficaram no jardim enquanto as
 crianças brincavam no tatame da varanda, com Shiro deitado entre Naruto e
-Hinata como uma fronteira branca e peluda.
+Hinata como uma fronteira peluda, preta e branca.
 
 — O Itachi entrou na Academia — disse Fugaku. — Seis anos. Os professores
 já estão falando dele.
@@ -399,7 +401,7 @@ folhas nas margens do caderno.
 — Você gosta disso — disse ela. Não era uma pergunta.
 
 Hiashi olhou para o caderno, para o corredor onde as crianças dormiam com
-um cachorro branco montando guarda entre os futons, e pensou no homem que
+um husky montando guarda entre os futons, e pensou no homem que
 tinha entrado no dojo em janeiro sem saber respirar.
 
 — Gosto — admitiu. — Não esperava gostar.
