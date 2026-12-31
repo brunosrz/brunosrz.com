@@ -128,7 +128,15 @@ test("keeps the original chapter language in social previews and search", async 
     'property="article:published_time" content="2026-12-19"',
   );
   expect(head).toContain('property="og:locale" content="pt_BR"');
-  expect(head).toContain(origin + "/social-card-pt-BR.jpg");
+  const cover =
+    origin + "/covers/naruto-what-if/chapter-01-family-lunches.webp";
+  expect(head).toContain(`property="og:image" content="${cover}"`);
+  expect(head).toContain(`name="twitter:image" content="${cover}"`);
+  expect(head).toContain('property="og:image:type" content="image/webp"');
+  expect(head).toMatch(
+    /property="og:image:alt" content="Capa de [^"]*Almoços em Família[^"]*"/,
+  );
+  expect(head).not.toContain(origin + "/social-card-pt-BR.jpg");
   expect(head).not.toContain("hreflang=");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",

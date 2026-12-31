@@ -1,5 +1,5 @@
 import { getLocale, type Locale } from "../paraglide/runtime.js";
-import { social_alt } from "../paraglide/messages.js";
+import { cover_alt, social_alt } from "../paraglide/messages.js";
 
 export const site = "https://blog.brunosrz.com";
 const author = {
@@ -31,7 +31,9 @@ export function pageHead(
   const locale = language ?? getLocale();
   const url = site + "/" + locale + path;
   const image = cover ? site + cover : site + "/social-card-" + locale + ".jpg";
-  const alt = social_alt({}, { locale });
+  const alt = cover
+    ? cover_alt({ title: title.replace(/ · brunosrz$/, "") }, { locale })
+    : social_alt({}, { locale });
   const blogId = site + "/" + locale + "/#blog";
   const article = type === "BlogPosting";
   return {
