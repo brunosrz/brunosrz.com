@@ -858,6 +858,19 @@ h2 {
   }
 }
 
+.trajetoria-anos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.trajetoria-ano {
+  margin: 0 0 8px;
+  color: var(--accent, inherit);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
 .trajetoria-paradas {
   display: flex;
   flex-direction: column;

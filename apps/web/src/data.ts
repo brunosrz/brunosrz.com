@@ -73,6 +73,7 @@ export const projetos = [
 export const frentes = [
   {
     id: "fundamentos",
+    startYear: 2020,
     marco: "2020–2022 · fundação",
     marcoEn: "2020–2022 · foundation",
     titulo: "Java, GameMaker, WordPress e Godot",
@@ -87,6 +88,7 @@ export const frentes = [
   },
   {
     id: "lowcode-ao-codigo",
+    startYear: 2022,
     marco: "2022–2024 · transição",
     marcoEn: "2022–2024 · transition",
     titulo: "Do low-code ao código: FlutterFlow, WeWeb, Figma, Next.js e Hono",
@@ -102,6 +104,7 @@ export const frentes = [
   },
   {
     id: "sistemas",
+    startYear: 2025,
     marco: "desde 2025 · ativa",
     marcoEn: "since 2025 · active",
     titulo: "Sistemas offline-first",
@@ -116,6 +119,7 @@ export const frentes = [
   },
   {
     id: "jogos",
+    startYear: 2025,
     marco: "desde 2025 · ativa",
     marcoEn: "since 2025 · active",
     titulo: "Jogos e motor no Godot",
@@ -130,6 +134,7 @@ export const frentes = [
   },
   {
     id: "vectora",
+    startYear: 2026,
     marco: "desde mai/2026 · ativa",
     marcoEn: "since May 2026 · active",
     titulo: "Vectora — produto principal",
@@ -144,6 +149,7 @@ export const frentes = [
   },
   {
     id: "web",
+    startYear: 2026,
     marco: "desde out/2026 · ativa",
     marcoEn: "since Oct 2026 · active",
     titulo: "Web e produtos públicos",
@@ -158,6 +164,7 @@ export const frentes = [
   },
   {
     id: "briefingjs",
+    startYear: 2026,
     marco: "desde dez/2026 · ativa",
     marcoEn: "since Dec 2026 · active",
     titulo: "briefingjs",
@@ -191,3 +198,19 @@ export const markdownPadrao = `# briefingjs
 - Extensão de VS Code
 
 > Promessa não é entrega: a gente mede.`;
+
+export type TrajectoryFront = (typeof frentes)[number];
+
+export function groupFrontsByYear(
+  fronts: readonly TrajectoryFront[],
+): { year: number; fronts: TrajectoryFront[] }[] {
+  const groups = new Map<number, TrajectoryFront[]>();
+  for (const front of fronts) {
+    const group = groups.get(front.startYear) ?? [];
+    group.push(front);
+    groups.set(front.startYear, group);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([year, grouped]) => ({ year, fronts: grouped }));
+}
