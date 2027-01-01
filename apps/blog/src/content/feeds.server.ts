@@ -1,4 +1,4 @@
-import { series, summaries } from "./catalog.server";
+import { seriesByLocale, summaries } from "./catalog.server";
 import { alternates, site } from "../lib/seo";
 
 function xml(text: string) {
@@ -30,7 +30,9 @@ const localizedPages = ["/", "/archive"].flatMap((path) => {
     .map(({ href }) => `<url><loc>${xml(href)}</loc>\n${links}</url>`);
 });
 const publications = [
-  site + "/" + series.language + "/naruto-what-if",
+  ...[...seriesByLocale.values()].map(
+    (series) => site + "/" + series.language + "/naruto-what-if",
+  ),
   ...entries.map((post) => post.url),
 ].map((url) => `<url><loc>${xml(url)}</loc></url>`);
 export const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
