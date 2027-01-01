@@ -22,7 +22,9 @@ export function readPost(source: string, series: boolean) {
     typeof slug !== "string" ||
     !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
     typeof date !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?$/.test(
+      date,
+    ) ||
     !Number.isFinite(Date.parse(date)) ||
     (cover !== undefined &&
       (typeof cover !== "string" ||
@@ -58,17 +60,18 @@ export function readPost(source: string, series: boolean) {
 
 function catalog() {
   const posts = [];
-  let series;
+  const seriesByLocale = new Map();
   for (const [file, source] of Object.entries(files)) {
     const inSeries = file.includes("/naruto-what-if/");
     const post = readPost(source, inSeries);
     if (!post) continue;
     if (inSeries && post.slug === "index") {
-      series = post;
+      seriesByLocale.set(post.language, post);
     } else {
       posts.push(post);
     }
   }
+  const series = seriesByLocale.get("pt-BR");
   if (!series) throw new Error("Missing Naruto What If index");
   posts.sort(
     (a, b) =>
@@ -76,9 +79,9 @@ function catalog() {
       (b.chapter ?? 0) - (a.chapter ?? 0) ||
       a.slug.localeCompare(b.slug),
   );
-  return { series, posts };
+  return { series, seriesByLocale, posts };
 }
 
-export const { series, posts } = catalog();
+export const { series, seriesByLocale, posts } = catalog();
 export const summaries = posts.map(({ html: _html, ...summary }) => summary);
 export type Post = (typeof summaries)[number];

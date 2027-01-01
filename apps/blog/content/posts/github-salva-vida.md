@@ -1,7 +1,7 @@
 ---
 title: "Gente, por favor: usem GitHub"
 description: "GitHub com IA, issue como plano e PR como auditoria, com prompt."
-date: 2026-12-31
+date: "2026-12-31T12:00:00-03:00"
 draft: false
 slug: "github-salva-vida"
 language: "pt-BR"

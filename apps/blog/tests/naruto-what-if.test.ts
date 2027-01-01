@@ -5,7 +5,10 @@ import { parseMarkdown, renderMarkdown } from "../src/lib/markdown";
 describe("Naruto What If series", () => {
   it("publishes chapters 01-09 in order, none as draft", () => {
     const chapters = posts
-      .filter((post) => post.chapter && post.chapter <= 9)
+      .filter(
+        (post) =>
+          post.chapter && post.chapter <= 9 && post.language === "pt-BR",
+      )
       .reverse();
     expect(chapters.map((chapter) => chapter.chapter)).toEqual([
       1, 2, 3, 4, 5, 6, 7, 8, 9,
@@ -20,7 +23,9 @@ describe("Naruto What If series", () => {
 
   it("has a work cover and a chapter 01 cover", () => {
     expect(series.cover).toBe("/covers/naruto-what-if/cover.webp");
-    const chapter01 = posts.find((post) => post.chapter === 1);
+    const chapter01 = posts.find(
+      (post) => post.chapter === 1 && post.language === "pt-BR",
+    );
     expect(chapter01?.cover).toBe(
       "/covers/naruto-what-if/chapter-01-family-lunches.webp",
     );
@@ -40,6 +45,19 @@ describe("Naruto What If series", () => {
         false,
       ),
     ).toThrow("Invalid post metadata");
+  });
+
+  it("publishes every chapter and post in English too", () => {
+    const english = posts.filter((post) => post.language === "en");
+    const chapters = english
+      .filter((post) => post.chapter)
+      .map((post) => post.chapter)
+      .sort((a, b) => (a ?? 0) - (b ?? 0));
+    expect(chapters).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(english.filter((post) => !post.chapter)).toHaveLength(3);
+    for (const post of english) {
+      expect(post.html.length).toBeGreaterThan(200);
+    }
   });
 
   it("credits the original author on the series index", () => {

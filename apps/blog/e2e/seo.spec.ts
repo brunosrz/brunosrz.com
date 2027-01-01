@@ -26,7 +26,7 @@ for (const locale of ["pt-BR", "en"]) {
     expect(response.status()).toBe(200);
     const html = await response.text();
     expect(html.match(/<html\b[^>]*>/)?.[0]).toContain(`lang="${locale}"`);
-    expect(html).toContain("Capítulo 09");
+    expect(html).toContain(locale === "en" ? "Chapter 09" : "Capítulo 09");
     expect(html).toContain(`rel="canonical" href="${origin}${path}"`);
     expect(html).not.toContain("ProfilePage");
     const card = "/social-card-" + locale + ".jpg";
@@ -101,10 +101,10 @@ for (const locale of ["pt-BR", "en"]) {
     const chapters = page.locator('.posts a[href*="/naruto-what-if/"]');
     const titles = await chapters.allTextContents();
     const first = titles.findIndex((title) =>
-      title.includes("Almoços em Família"),
+      title.includes(locale === "en" ? "Family Lunches" : "Almoços em Família"),
     );
     const ninth = titles.findIndex((title) =>
-      title.includes("Primeiras Palavras"),
+      title.includes(locale === "en" ? "First Words" : "Primeiras Palavras"),
     );
     expect(ninth).toBeGreaterThanOrEqual(0);
     expect(first).toBeGreaterThan(ninth);
@@ -116,27 +116,27 @@ for (const locale of ["pt-BR", "en"]) {
   });
 }
 
-test("keeps the original chapter language in social previews and search", async ({
+test("serves the English chapter in social previews and search", async ({
   page,
 }) => {
   const path = "/naruto-what-if/chapter-01-family-lunches";
-  const canonical = origin + "/pt-BR" + path;
+  const canonical = origin + "/en" + path;
   const response = await page.goto("/en" + path);
   const head = (await response!.text()).split("</head>")[0];
   expect(head).toContain('property="og:type" content="article"');
   expect(head).toContain(
     'property="article:published_time" content="2026-12-19"',
   );
-  expect(head).toContain('property="og:locale" content="pt_BR"');
+  expect(head).toContain('property="og:locale" content="en_US"');
   const cover =
     origin + "/covers/naruto-what-if/chapter-01-family-lunches.webp";
   expect(head).toContain(`property="og:image" content="${cover}"`);
   expect(head).toContain(`name="twitter:image" content="${cover}"`);
   expect(head).toContain('property="og:image:type" content="image/webp"');
   expect(head).toMatch(
-    /property="og:image:alt" content="Capa de [^"]*Almoços em Família[^"]*"/,
+    /property="og:image:alt" content="Cover of [^"]*Family Lunches[^"]*"/,
   );
-  expect(head).not.toContain(origin + "/social-card-pt-BR.jpg");
+  expect(head).not.toContain(origin + "/social-card-en.jpg");
   expect(head).not.toContain("hreflang=");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -149,9 +149,9 @@ test("keeps the original chapter language in social previews and search", async 
     "@type": "BlogPosting",
     datePublished: "2026-12-19",
     mainEntityOfPage: canonical,
-    inLanguage: "pt-BR",
+    inLanguage: "en",
     author: { "@id": "https://www.brunosrz.com/#person" },
-    isPartOf: { "@id": origin + "/pt-BR/#blog" },
+    isPartOf: { "@id": origin + "/en/#blog" },
   });
 });
 

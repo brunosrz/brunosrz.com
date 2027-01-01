@@ -1,7 +1,7 @@
 ---
 title: "CI/CD e release-please"
 description: "CI, CD, matrix, GitHub Actions e release-please, com prompt."
-date: 2026-12-31
+date: "2026-12-31T12:20:00-03:00"
 draft: false
 slug: "cicd-release-please"
 language: "pt-BR"
