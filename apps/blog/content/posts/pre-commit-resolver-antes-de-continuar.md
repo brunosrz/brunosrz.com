@@ -1,7 +1,7 @@
 ---
 title: "Pre-commit: resolver antes de continuar"
 description: "Pre-commit, hooks, lint, formatador, build e prompt de instalação."
-date: 2026-12-31
+date: "2026-12-31T12:10:00-03:00"
 draft: false
 slug: "pre-commit-resolver-antes-de-continuar"
 language: "pt-BR"

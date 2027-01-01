@@ -1,7 +1,7 @@
 ---
 title: "Folks, please: use GitHub"
 description: "GitHub with AI, issues as plans and PRs as audits, with a prompt."
-date: 2026-12-31
+date: "2026-12-31T12:00:00-03:00"
 draft: false
 slug: "github-salva-vida"
 language: "en"

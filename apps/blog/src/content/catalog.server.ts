@@ -22,7 +22,9 @@ export function readPost(source: string, series: boolean) {
     typeof slug !== "string" ||
     !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
     typeof date !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?$/.test(
+      date,
+    ) ||
     !Number.isFinite(Date.parse(date)) ||
     (cover !== undefined &&
       (typeof cover !== "string" ||

@@ -1,7 +1,7 @@
 ---
 title: "Pre-commit: fix it before moving on"
 description: "Pre-commit, hooks, lint, formatter, build and an installation prompt."
-date: 2026-12-31
+date: "2026-12-31T12:10:00-03:00"
 draft: false
 slug: "pre-commit-resolver-antes-de-continuar"
 language: "en"
