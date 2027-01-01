@@ -13,7 +13,8 @@ const files = import.meta.glob<string>(
 export function readPost(source: string, series: boolean) {
   const { frontmatter: fields, body } = parseMarkdown(source);
   if (fields.draft !== false) return null;
-  const { title, slug, date, description, chapter, language, cover } = fields;
+  const { title, slug, date, description, chapter, language, cover, banner } =
+    fields;
   if (
     typeof title !== "string" ||
     !title ||
@@ -47,6 +48,8 @@ export function readPost(source: string, series: boolean) {
     language: locale,
     chapter: series && typeof chapter === "number" ? chapter : null,
     cover: typeof cover === "string" ? cover : null,
+    category: series ? "historias" : "postagens",
+    banner: typeof banner === "string" && banner ? banner : null,
     heading: heading?.[1] ?? title,
     minutes: Math.max(1, Math.ceil(content.trim().split(/\s+/).length / 220)),
     html: renderMarkdown(content),
