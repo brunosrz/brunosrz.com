@@ -57,4 +57,4 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: >-
-          node -e 'if (!/^(feat|fix|docs|refactor|chore|test)(\([^)]+\))?: .+/.test(process.env.PR_TITLE ?? "")) process.exit(1)'
+          node -e 'if (!/^(feat|fix|docs|refactor|chore|test|perf)(\([^)]+\))?: .+/.test(process.env.PR_TITLE ?? "")) process.exit(1)'

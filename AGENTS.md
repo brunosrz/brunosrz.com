@@ -13,7 +13,7 @@ A stack prevista é TanStack Start, Vite, Tailwind CSS, Paraglide e Motion; conf
 - Relacione cada mudança a uma issue e entregue-a por pull request.
 - Mantenha PRs pequenos e empilhados na ordem definida na issue guarda-chuva #1. PRs posteriores à fundação dependem da aprovação explícita do usuário.
 - Use branches com prefixos `feat/`, `fix/` ou `chore/`; nunca use `codex/`.
-- Use mensagens de commit Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:` ou `test:`).
+- Use mensagens de commit Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, `test:` ou `perf:`).
 - Revise `git status` e o diff antes de stagear. Nunca inclua `.env`, tokens, credenciais ou arquivos locais.
 - Não faça deploy nem altere configuração de produção sem instrução explícita.
 

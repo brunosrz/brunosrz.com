@@ -2010,10 +2010,14 @@ function validarCodigoEditor(codigo: string): string | null {
 }
 
 // ---------- playground: parsers reais (pacotes, sem CDN) ----------
-// Carregamento preguiçoso por linguagem, no primeiro Rodar: nada
-// disso pesa na abertura da página. Gramática WASM fica em cache
-// na memória; trocar de arquivo só carrega a gramática nova. Os
-// assets saem dos pacotes instalados via `?url` do Vite.
+// Carregamento por linguagem: a gramática da aba aberta é
+// pré-carregada em tempo ocioso depois que o editor monta, pra
+// primeira saída do Rodar não pagar download e compilação do
+// WASM. Nada disso pesa na abertura da página e nenhuma outra
+// linguagem é baixada antes da hora. Gramática WASM fica em
+// cache na memória; trocar de arquivo pré-carrega a nova. Os
+// assets saem dos pacotes instalados via `?url` do Vite e são
+// servidos com cache imutável (vercel.json na raiz).
 let treeSitterPromessa: Promise<typeof import("web-tree-sitter")> | null = null;
 const gramaticasCarregadas: Partial<
   Record<Linguagem, import("web-tree-sitter").Language>
@@ -2080,6 +2084,28 @@ async function carregarParserTreeSitter(linguagem: Linguagem) {
   const parser = new modulo.Parser();
   parser.setLanguage(gramatica);
   return parser;
+}
+
+// Pré-carga ociosa do parser da linguagem aberta: agenda em
+// requestIdleCallback (fallback: setTimeout) e engole falha —
+// se não carregar aqui, o Rodar tenta de novo pelo caminho
+// normal, com o fallback honesto de sempre.
+const preloadScheduled = new Set<Linguagem>();
+function scheduleParserPreload(language: Linguagem) {
+  if (preloadScheduled.has(language)) return;
+  preloadScheduled.add(language);
+  const load = () => {
+    const loading =
+      language === "gdscript"
+        ? carregarAnalisadorGdscript()
+        : carregarParserTreeSitter(language);
+    loading.catch(() => preloadScheduled.delete(language));
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(load, { timeout: 3000 });
+  } else {
+    globalThis.setTimeout(load, 200);
+  }
 }
 
 interface DiagnosticoGdscript {
@@ -2530,6 +2556,12 @@ export function Editor() {
   useEffect(() => {
     monacoRef.current?.editor.setTheme(tema === "claro" ? "vs" : "brunosrz");
   }, [tema]);
+
+  // Aba aberta (inclusive a inicial) pré-carrega o parser da
+  // linguagem em tempo ocioso; trocar de arquivo agenda a nova.
+  useEffect(() => {
+    scheduleParserPreload(arquivos[arquivoAtual()].linguagem);
+  }, [arquivo]);
 
   const resetar = () => {
     guardarCodigosPendentes();
