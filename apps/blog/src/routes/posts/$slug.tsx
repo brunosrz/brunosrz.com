@@ -15,6 +15,7 @@ export const Route = createFileRoute("/posts/$slug")({
           "BlogPosting",
           post.language,
           post.date,
+          post.banner,
         )
       : {},
   component: () => <Article article={Route.useLoaderData()} />,

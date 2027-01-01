@@ -39,7 +39,7 @@ function Home() {
       </section>
       <section>
         <div className="section-title">
-          <h2>{m.latest()}</h2>
+          <h2>{m.postagens()}</h2>
           <a href="/rss.xml" title="RSS" aria-label="RSS">
             <Rss size={18} />
           </a>
@@ -47,7 +47,17 @@ function Home() {
             {m.show_archive()} <ArrowRight size={16} />
           </Link>
         </div>
-        <PostList posts={posts} />
+        <PostList
+          posts={posts.filter((post) => post.category === "postagens")}
+        />
+      </section>
+      <section>
+        <div className="section-title">
+          <h2>{m.historias()}</h2>
+        </div>
+        <PostList
+          posts={posts.filter((post) => post.category === "historias")}
+        />
       </section>
     </main>
   );

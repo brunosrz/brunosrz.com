@@ -26,12 +26,16 @@ export function pageHead(
   type: "Blog" | "CollectionPage" | "BlogPosting",
   language?: Locale,
   date?: string,
-  cover?: string | null,
+  image?: string | null,
 ) {
   const locale = language ?? getLocale();
   const url = site + "/" + locale + path;
-  const image = cover ? site + cover : site + "/social-card-" + locale + ".jpg";
-  const alt = cover
+  const imageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : site + image
+    : site + "/social-card-" + locale + ".jpg";
+  const alt = image
     ? cover_alt({ title: title.replace(/ · brunosrz$/, "") }, { locale })
     : social_alt({}, { locale });
   const blogId = site + "/" + locale + "/#blog";
@@ -49,10 +53,10 @@ export function pageHead(
       { property: "og:url", content: url },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:image", content: image },
+      { property: "og:image", content: imageUrl },
       {
         property: "og:image:type",
-        content: cover ? "image/webp" : "image/jpeg",
+        content: image?.endsWith(".webp") ? "image/webp" : "image/jpeg",
       },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -75,7 +79,7 @@ export function pageHead(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: image },
+      { name: "twitter:image", content: imageUrl },
       { name: "twitter:image:alt", content: alt },
     ],
     links: [
@@ -97,7 +101,7 @@ export function pageHead(
           description,
           inLanguage: locale,
           url,
-          image,
+          image: imageUrl,
           datePublished: date,
           author,
           mainEntityOfPage: article ? url : undefined,
