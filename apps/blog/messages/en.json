@@ -5,6 +5,7 @@
   "chapter": "Chapter",
   "chapters": "chapters",
   "close": "Close",
+  "cover_alt": "Cover of {title}",
   "description": "Bruno Soares’ blog. Serialized stories and standalone posts.",
   "featured": "Featured series",
   "home": "Home",

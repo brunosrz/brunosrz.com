@@ -1,5 +1,5 @@
 import { getLocale, type Locale } from "../paraglide/runtime.js";
-import { social_alt } from "../paraglide/messages.js";
+import { cover_alt, social_alt } from "../paraglide/messages.js";
 
 export const site = "https://blog.brunosrz.com";
 const author = {
@@ -26,11 +26,14 @@ export function pageHead(
   type: "Blog" | "CollectionPage" | "BlogPosting",
   language?: Locale,
   date?: string,
+  cover?: string | null,
 ) {
   const locale = language ?? getLocale();
   const url = site + "/" + locale + path;
-  const image = site + "/social-card-" + locale + ".jpg";
-  const alt = social_alt({}, { locale });
+  const image = cover ? site + cover : site + "/social-card-" + locale + ".jpg";
+  const alt = cover
+    ? cover_alt({ title: title.replace(/ · brunosrz$/, "") }, { locale })
+    : social_alt({}, { locale });
   const blogId = site + "/" + locale + "/#blog";
   const article = type === "BlogPosting";
   return {
@@ -47,7 +50,10 @@ export function pageHead(
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: image },
-      { property: "og:image:type", content: "image/jpeg" },
+      {
+        property: "og:image:type",
+        content: cover ? "image/webp" : "image/jpeg",
+      },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: alt },

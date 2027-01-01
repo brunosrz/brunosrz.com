@@ -15,6 +15,7 @@ export const Route = createFileRoute("/naruto-what-if/$slug")({
           "BlogPosting",
           post.language,
           post.date,
+          post.cover,
         )
       : {},
   component: () => <Article article={Route.useLoaderData()} />,

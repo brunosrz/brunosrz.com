@@ -408,6 +408,15 @@ h2 {
 .cover {
   border-radius: 12px;
   margin: 24px 0 32px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.post-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
 }
 .article {
   font-size: 18px;
@@ -548,9 +557,12 @@ footer span {
     padding-bottom: 19px;
   }
   .posts a {
-    grid-template-columns: 165px 1fr 24px;
+    grid-template-columns: 1fr 24px;
     gap: 20px;
     padding: 27px 0;
+  }
+  .posts a:has(.post-cover) {
+    grid-template-columns: 220px 1fr 24px;
   }
   .posts a > svg {
     display: block;
@@ -561,9 +573,8 @@ footer span {
     color: var(--blue);
   }
   .meta {
-    padding-top: 3px;
-    flex-direction: column;
-    gap: 6px;
+    margin-top: 10px;
+    gap: 16px;
     font-size: 14px;
   }
   .duration {

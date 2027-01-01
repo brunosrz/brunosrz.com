@@ -5,6 +5,7 @@ date: 2026-12-19
 draft: false
 series: "naruto-what-if"
 slug: "index"
+cover: "/covers/naruto-what-if/cover.webp"
 language: "pt-BR"
 originalAuthor: "Masashi Kishimoto"
 tags: ["naruto", "fanfic", "what-if"]

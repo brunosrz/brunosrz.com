@@ -6,6 +6,7 @@ draft: false
 series: "naruto-what-if"
 chapter: 1
 slug: "chapter-01-family-lunches"
+cover: "/covers/naruto-what-if/chapter-01-family-lunches.webp"
 language: "pt-BR"
 originalAuthor: "Masashi Kishimoto"
 tags: ["naruto", "fanfic", "what-if"]

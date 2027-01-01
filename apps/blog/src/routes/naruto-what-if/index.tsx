@@ -18,6 +18,8 @@ export const Route = createFileRoute("/naruto-what-if/")({
           series.description,
           "CollectionPage",
           series.language,
+          undefined,
+          series.cover,
         )
       : {},
   component: Series,
@@ -32,7 +34,7 @@ function Series() {
       </Link>
       <article className="article" lang={series.language}>
         <h1>{series.title}</h1>
-        <img className="cover" src="/village.webp" alt="" />
+        {series.cover && <img className="cover" src={series.cover} alt="" />}
         <div dangerouslySetInnerHTML={{ __html: series.html }} />
       </article>
       {chapters[0] && (

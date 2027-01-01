@@ -52,13 +52,21 @@ export function PostList({ posts }: { posts: Post[] }) {
       {posts.map((post) => (
         <li key={`${post.chapter}:${post.slug}`}>
           <PostLink post={post}>
-            <div className="meta">
-              <PostDate date={post.date} />
-              <ReadingTime post={post} />
-            </div>
+            {post.cover && (
+              <img
+                className="post-cover"
+                src={post.cover}
+                alt=""
+                loading="lazy"
+              />
+            )}
             <div className="excerpt" lang={post.language}>
               <h3>{post.heading}</h3>
               <p>{post.description}</p>
+              <div className="meta">
+                <PostDate date={post.date} />
+                <ReadingTime post={post} />
+              </div>
             </div>
             <ArrowRight size={20} aria-hidden="true" />
           </PostLink>
