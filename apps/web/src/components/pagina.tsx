@@ -431,7 +431,7 @@ export function Pagina() {
               <figcaption>
                 {t(
                   idioma,
-                  "Repos públicos por linguagem principal · brunosrz + vectora-company (27 repos)",
+                  "Repos públicos por linguagem principal · brunosrz + vectora-workspace-ai (27 repos)",
                 )}
               </figcaption>
             </figure>
