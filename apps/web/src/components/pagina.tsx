@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { z } from "zod";
 import { format } from "date-fns";
-import { frentes, linguagens, projetos, t } from "../data";
+import { frentes, groupFrontsByYear, linguagens, projetos, t } from "../data";
 import { useLab } from "../store";
 import { Playground } from "./playground";
 
@@ -315,34 +315,49 @@ export function Pagina() {
             )}
           </p>
           <div className="trajetoria">
-            <ol
-              className="trajetoria-paradas"
+            <div
+              className="trajetoria-anos"
               aria-label={t(idioma, "Frentes da trajetória")}
             >
-              {frentes.map((f) => (
-                <li key={f.id}>
-                  <button
-                    type="button"
-                    data-parada={f.id}
-                    aria-pressed={s.trajetoria === f.id}
-                    onClick={() => set({ trajetoria: f.id })}
+              {groupFrontsByYear(frentes).map((group) => (
+                <section
+                  key={group.year}
+                  aria-labelledby={`trajetoria-${group.year}`}
+                >
+                  <h3
+                    id={`trajetoria-${group.year}`}
+                    className="trajetoria-ano"
                   >
-                    <span className="parada-topo">
-                      <span className="parada-marco">
-                        {idioma === "en" ? f.marcoEn : f.marco}
-                      </span>
-                      <span className="parada-titulo">
-                        {idioma === "en" ? f.tituloEn : f.titulo}
-                      </span>
-                    </span>
-                    <span
-                      className="parada-trilha"
-                      style={{ ["--inicio" as string]: `${f.inicio}%` }}
-                    />
-                  </button>
-                </li>
+                    {group.year}
+                  </h3>
+                  <ol className="trajetoria-paradas">
+                    {group.fronts.map((f) => (
+                      <li key={f.id}>
+                        <button
+                          type="button"
+                          data-parada={f.id}
+                          aria-pressed={s.trajetoria === f.id}
+                          onClick={() => set({ trajetoria: f.id })}
+                        >
+                          <span className="parada-topo">
+                            <span className="parada-marco">
+                              {idioma === "en" ? f.marcoEn : f.marco}
+                            </span>
+                            <span className="parada-titulo">
+                              {idioma === "en" ? f.tituloEn : f.titulo}
+                            </span>
+                          </span>
+                          <span
+                            className="parada-trilha"
+                            style={{ ["--inicio" as string]: `${f.inicio}%` }}
+                          />
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
               ))}
-            </ol>
+            </div>
             <article className="trajetoria-detalhe" aria-live="polite">
               <p className="detalhe-marco">
                 {idioma === "en" ? frente.marcoEn : frente.marco}
